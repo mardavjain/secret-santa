@@ -4,42 +4,511 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0F2A20">
+  <meta name="theme-color" content="#071D1A">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F2A20'/%3E%3Crect x='14' y='22' width='36' height='28' rx='4' fill='%23D62839'/%3E%3Crect x='28' y='22' width='8' height='28' fill='%23FFFFFF'/%3E%3Crect x='30' y='22' width='4' height='28' fill='%23FFC94D'/%3E%3Crect x='10' y='16' width='44' height='10' rx='3' fill='%23E63E4E'/%3E%3C/svg%3E">
   <title>Secret Santa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="experience.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Berkshire+Swash&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="experience.css?v=8">
 </head>
-<body class="page" data-state="gift">
-  <!-- Sleigh Santa crossing the sky every ~20 seconds (non-interactive) -->
-  <div class="sleigh-track" aria-hidden="true">
-    <svg class="sleigh-svg" viewBox="0 0 180 68" width="144" height="54">
-      <!-- Tiny sparkle trail -->
-      <circle cx="14" cy="40" r="2.2" fill="#FFC94D" opacity="0.7"></circle>
-      <circle cx="28" cy="46" r="1.6" fill="#FFFFFF" opacity="0.75"></circle>
-      <circle cx="42" cy="36" r="1.8" fill="#FFC94D" opacity="0.6"></circle>
-      <!-- Sleigh runners -->
-      <path d="M56 54 Q100 58 134 50 Q142 48 143 40" fill="none" stroke="#FFC94D" stroke-width="3.5" stroke-linecap="round"></path>
-      <path d="M72 46 L72 54 M112 46 L112 52" stroke="#FFC94D" stroke-width="3" stroke-linecap="round"></path>
-      <!-- Rounded red sleigh body -->
-      <path d="M54 36 C54 28 66 26 74 32 L114 34 C122 34 128 28 132 34 C135 40 128 48 118 48 L66 48 C58 48 54 42 54 36 Z" fill="#D62839"></path>
-      <path d="M62 38 L120 38" stroke="#FFC94D" stroke-width="2.5" stroke-linecap="round"></path>
-      <!-- Friendly original Santa inside sleigh -->
-      <circle cx="94" cy="24" r="9" fill="#FFE0C2"></circle>
-      <path d="M85 26 C85 36 103 36 103 26 Z" fill="#FFFFFF"></path>
-      <path d="M84 20 Q94 6 105 19 Z" fill="#D62839"></path>
-      <rect x="83" y="18" width="22" height="5" rx="2.5" fill="#FFFFFF"></rect>
-      <circle cx="106" cy="18" r="3.5" fill="#FFFFFF"></circle>
-      <circle cx="97" cy="23" r="1.3" fill="#0F2A20"></circle>
-      <!-- Gift sack behind Santa -->
-      <circle cx="72" cy="31" r="10" fill="#2E9E5B"></circle>
-      <path d="M68 23 Q72 19 76 23" fill="#FFC94D"></path>
-      <!-- Golden guiding star ahead -->
-      <path d="M162 24 L165 31 L172 32 L166 37 L168 44 L162 40 L156 44 L158 37 L152 32 L159 31 Z" fill="#FFC94D"></path>
-      <line x1="128" y1="36" x2="154" y2="34" stroke="#FFC94D" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.65"></line>
-    </svg>
+<body class="page" data-state="loading">
+  <!-- Layered Parallax Animated Film World (6 distinct depth layers, GPU-only transforms) -->
+  <div class="world-stage" id="world-stage" aria-hidden="true">
+    <!-- Layer 0: Rich midnight-green to deep-teal sky + warm horizon glow + twinkling stars + big soft moon -->
+    <div class="parallax-layer sky-layer" id="layer-sky">
+      <div class="sky-horizon-glow"></div>
+      <div class="moon-wrap" id="moon-wrap">
+        <div class="moon-halo-outer"></div>
+        <div class="moon-halo-inner"></div>
+        <svg class="moon-svg" viewBox="0 0 180 180" width="180" height="180">
+          <defs>
+            <radialGradient id="moonDisc" cx="38%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#FFFDF3"/>
+              <stop offset="58%" stop-color="#FBF1CE"/>
+              <stop offset="100%" stop-color="#DFC88E"/>
+            </radialGradient>
+            <radialGradient id="craterFade" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#C9AF76" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#C9AF76" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="90" cy="90" r="78" fill="url(#moonDisc)"/>
+          <circle cx="64" cy="68" r="18" fill="url(#craterFade)"/>
+          <circle cx="114" cy="108" r="22" fill="url(#craterFade)"/>
+          <circle cx="106" cy="58" r="11" fill="url(#craterFade)"/>
+          <circle cx="72" cy="120" r="10" fill="url(#craterFade)"/>
+          <circle cx="128" cy="78" r="7" fill="url(#craterFade)"/>
+          <path d="M40 70 A64 64 0 0 1 118 28" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+      </div>
+      <svg class="stars-svg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMin slice">
+        <g fill="#FFF9E6">
+          <circle class="tw tw-a" cx="68" cy="74" r="1.8"/>
+          <circle class="tw tw-b" cx="142" cy="158" r="1.4"/>
+          <circle class="tw tw-c" cx="218" cy="92" r="2.2"/>
+          <circle class="tw tw-d" cx="310" cy="212" r="1.5"/>
+          <circle class="tw tw-a" cx="378" cy="126" r="1.9"/>
+          <circle class="tw tw-b" cx="465" cy="76" r="1.5"/>
+          <circle class="tw tw-c" cx="542" cy="184" r="2.1"/>
+          <circle class="tw tw-d" cx="618" cy="112" r="1.4"/>
+          <circle class="tw tw-a" cx="712" cy="84" r="1.8"/>
+          <circle class="tw tw-b" cx="786" cy="176" r="1.3"/>
+          <circle class="tw tw-c" cx="868" cy="108" r="2.0"/>
+          <circle class="tw tw-d" cx="952" cy="196" r="1.6"/>
+          <circle class="tw tw-a" cx="1038" cy="82" r="1.9"/>
+          <circle class="tw tw-b" cx="1116" cy="166" r="1.4"/>
+          <circle class="tw tw-c" cx="1220" cy="96" r="2.1"/>
+          <circle class="tw tw-d" cx="1312" cy="184" r="1.6"/>
+          <circle class="tw tw-a" cx="1384" cy="118" r="1.7"/>
+          <circle class="tw tw-b" cx="118" cy="252" r="1.2"/>
+          <circle class="tw tw-c" cx="284" cy="288" r="1.3"/>
+          <circle class="tw tw-d" cx="432" cy="264" r="1.4"/>
+          <circle class="tw tw-a" cx="674" cy="248" r="1.3"/>
+          <circle class="tw tw-b" cx="912" cy="272" r="1.2"/>
+          <circle class="tw tw-c" cx="1264" cy="248" r="1.4"/>
+          <circle class="tw tw-d" cx="1378" cy="276" r="1.3"/>
+          <!-- Larger 4-point warm starlight sparkles -->
+          <path class="tw tw-gold" d="M188 122 L191 130 L199 133 L191 136 L188 144 L185 136 L177 133 L185 130 Z" fill="#FFE6A3"/>
+          <path class="tw tw-b" d="M512 126 L514.5 133 L521.5 135.5 L514.5 138 L512 145 L509.5 138 L502.5 135.5 L509.5 133 Z" fill="#FFFDF5"/>
+          <path class="tw tw-c" d="M842 142 L845 150 L853 153 L845 156 L842 164 L839 156 L831 153 L839 150 Z" fill="#FFE6A3"/>
+          <path class="tw tw-a" d="M1168 120 L1171 128 L1179 131 L1171 134 L1168 142 L1165 134 L1157 131 L1165 128 Z" fill="#FFFDF5"/>
+          <path class="tw tw-d" d="M352 178 L354 184 L360 186 L354 188 L352 194 L350 188 L344 186 L350 184 Z" fill="#FFE6A3"/>
+          <path class="tw tw-gold" d="M1332 138 L1334.5 145 L1341.5 147.5 L1334.5 150 L1332 157 L1329.5 150 L1322.5 147.5 L1329.5 145 Z" fill="#FFE6A3"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Layer 1: Distant snow-capped mountains in misty teal-blue -->
+    <div class="parallax-layer mountains-layer" id="layer-mountains">
+      <svg class="layer-svg" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="mtnBack" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E5250"/>
+            <stop offset="100%" stop-color="#113130"/>
+          </linearGradient>
+          <linearGradient id="mtnSnow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#B9DBD6" stop-opacity="0.58"/>
+            <stop offset="100%" stop-color="#3C7A75" stop-opacity="0.06"/>
+          </linearGradient>
+        </defs>
+        <path d="M-40,240 L-40,152 C28,128 72,88 128,90 C176,92 214,124 252,118 C294,112 326,64 388,62 C446,60 492,106 544,122 C618,144 674,98 738,88 C806,78 866,126 936,118 C992,112 1038,44 1114,42 C1194,40 1246,104 1310,118 C1368,130 1416,88 1480,98 L1480,240 Z" fill="url(#mtnBack)"/>
+        <!-- Asymmetric moonlit slope facets (lit right side facing moon, soft cool left shadow) -->
+        <path d="M388,62 C446,60 492,106 544,122 C502,114 468,134 432,126 C408,120 398,84 388,62 Z" fill="url(#mtnSnow)"/>
+        <path d="M738,88 C806,78 866,126 936,118 C876,124 832,138 784,126 C760,120 752,98 738,88 Z" fill="url(#mtnSnow)" opacity="0.72"/>
+        <path d="M1114,42 C1194,40 1246,104 1310,118 C1248,116 1202,136 1152,118 C1132,110 1126,72 1114,42 Z" fill="url(#mtnSnow)"/>
+        <path d="M128,90 C176,92 214,124 252,118 C216,120 182,132 148,120 C138,116 134,98 128,90 Z" fill="url(#mtnSnow)" opacity="0.62"/>
+      </svg>
+    </div>
+
+    <!-- Layer 2: Layered pine forest ridge with organic tree clusters & warm twinkling lights -->
+    <div class="parallax-layer forest-layer" id="layer-forest">
+      <svg class="layer-svg" viewBox="0 0 1440 210" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <g id="fpine">
+            <path d="M0,-54 L-12,-34 L-6,-34 L-18,-14 L-9,-14 L-24,10 L24,10 L9,-14 L18,-14 L6,-34 L12,-34 Z" fill="#0F3A32"/>
+            <path d="M0,-54 L-8,-40 C-3,-37 3,-37 8,-40 Z M-9,-28 L-14,-20 C-7,-17 7,-17 14,-20 L9,-28 C4,-24 -4,-24 -9,-28 Z" fill="#CBE3DD" opacity="0.58"/>
+          </g>
+          <linearGradient id="forestMist" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E524C" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#60948B" stop-opacity="0.22"/>
+          </linearGradient>
+        </defs>
+        <path d="M-40,210 L-40,148 C180,108 380,152 620,126 C860,100 1080,148 1280,118 C1360,106 1420,118 1480,128 L1480,210 Z" fill="#0C302A"/>
+        <!-- Natural irregular pine clusters (varied scales & overlapping silhouettes!) -->
+        <use href="#fpine" transform="translate(26,144) scale(1.12)"/>
+        <use href="#fpine" transform="translate(56,148) scale(0.76)"/>
+        <use href="#fpine" transform="translate(132,132) scale(1.24)"/>
+        <use href="#fpine" transform="translate(168,140) scale(0.84)"/>
+        <use href="#fpine" transform="translate(294,142) scale(1.02)"/>
+        <use href="#fpine" transform="translate(324,148) scale(0.72)"/>
+        <use href="#fpine" transform="translate(418,146) scale(1.18)"/>
+        <use href="#fpine" transform="translate(454,148) scale(0.82)"/>
+        <use href="#fpine" transform="translate(480,152) scale(0.64)"/>
+        <use href="#fpine" transform="translate(604,138) scale(1.1)"/>
+        <use href="#fpine" transform="translate(636,144) scale(0.74)"/>
+        <use href="#fpine" transform="translate(698,136) scale(0.92)"/>
+        <use href="#fpine" transform="translate(822,134) scale(1.14)"/>
+        <use href="#fpine" transform="translate(856,140) scale(0.78)"/>
+        <use href="#fpine" transform="translate(966,138) scale(1.2)"/>
+        <use href="#fpine" transform="translate(1002,146) scale(0.82)"/>
+        <use href="#fpine" transform="translate(1152,136) scale(1.06)"/>
+        <use href="#fpine" transform="translate(1224,126) scale(1.28)"/>
+        <use href="#fpine" transform="translate(1262,134) scale(0.86)"/>
+        <use href="#fpine" transform="translate(1352,128) scale(1.02)"/>
+        <use href="#fpine" transform="translate(1392,136) scale(1.18)"/>
+        <rect x="0" y="138" width="1440" height="72" fill="url(#forestMist)"/>
+        <!-- Tiny warm twinkling fairy lights nested on forest trees -->
+        <g class="forest-lights">
+          <circle class="tw tw-a" cx="128" cy="104" r="2.2" fill="#FFE08A"/>
+          <circle class="tw tw-c" cx="144" cy="126" r="1.8" fill="#FFC94D"/>
+          <circle class="tw tw-b" cx="412" cy="112" r="2.2" fill="#FFE08A"/>
+          <circle class="tw tw-d" cx="426" cy="134" r="1.8" fill="#FFF5D6"/>
+          <circle class="tw tw-a" cx="600" cy="110" r="2.1" fill="#FFC94D"/>
+          <circle class="tw tw-b" cx="818" cy="106" r="2.2" fill="#FFE08A"/>
+          <circle class="tw tw-c" cx="962" cy="108" r="2.2" fill="#FFE08A"/>
+          <circle class="tw tw-d" cx="976" cy="128" r="1.8" fill="#FFC94D"/>
+          <circle class="tw tw-a" cx="1218" cy="96" r="2.4" fill="#FFE08A"/>
+          <circle class="tw tw-b" cx="1234" cy="118" r="1.9" fill="#FFF5D6"/>
+          <circle class="tw tw-c" cx="1388" cy="112" r="2.0" fill="#FFC94D"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Layer 3: Smooth rolling snowy village hills, glowing cottages, chimney smoke, decorated trees, waving Santa -->
+    <div class="parallax-layer village-layer" id="layer-village">
+      <div class="hills-wrap" id="hills-wrap">
+        <svg class="hills-svg" viewBox="0 0 1440 230" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="hillMidGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E7F3F0"/>
+              <stop offset="100%" stop-color="#B9D4CF"/>
+            </linearGradient>
+            <linearGradient id="hillNearGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#DDEBE8"/>
+            </linearGradient>
+            <radialGradient id="winLightPool" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFC94D" stop-opacity="0.58"/>
+              <stop offset="60%" stop-color="#FFB340" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#FFB340" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="lampHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF2BD" stop-opacity="0.9"/>
+              <stop offset="45%" stop-color="#FFC94D" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#FFC94D" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="winWarm" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFF5C4"/>
+              <stop offset="100%" stop-color="#FFB52E"/>
+            </linearGradient>
+            <linearGradient id="snowWashGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFE08A" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#FFC94D" stop-opacity="0.06"/>
+            </linearGradient>
+            <!-- Reusable snow-dusted decorated Christmas tree -->
+            <g id="deco-tree">
+              <rect x="-5" y="42" width="10" height="16" rx="2" fill="#70341E"/>
+              <polygon points="0,24 -30,50 30,50" fill="#18683D"/>
+              <path d="M-24,44 C-14,50 -6,44 0,49 C6,44 14,50 24,44 L30,50 C18,54 -18,54 -30,50 Z" fill="#F2F8F7" opacity="0.72"/>
+              <polygon points="0,8 -24,34 24,34" fill="#23844D"/>
+              <path d="M-19,29 C-10,34 -5,28 0,33 C5,28 10,34 19,29 L24,34 C14,37 -14,37 -24,34 Z" fill="#F7FBFA" opacity="0.82"/>
+              <polygon points="0,-8 -17,18 17,18" fill="#2FA360"/>
+              <path d="M-12,13 C-6,17 -2,13 0,16 C2,13 6,17 12,13 L17,18 C10,20 -10,20 -17,18 Z" fill="#FFFFFF" opacity="0.9"/>
+              <circle cx="-8" cy="24" r="3" fill="#D62839"/>
+              <circle cx="9" cy="36" r="3.2" fill="#FFC94D"/>
+              <circle cx="-11" cy="41" r="2.6" fill="#FFFFFF"/>
+              <circle cx="6" cy="14" r="2.4" fill="#FFC94D"/>
+              <path d="M0,-16 L2.4,-10 L8.5,-9.5 L3.6,-5.5 L5.2,0.5 L0,-3 L-5.2,0.5 L-3.6,-5.5 L-8.5,-9.5 L-2.4,-10 Z" fill="#FFC94D"/>
+            </g>
+          </defs>
+
+          <!-- Smooth back rolling snowy hill (continuous cubic Bézier tangents — ZERO sharp points!) -->
+          <path d="M-40,148 C140,86 340,78 520,122 C660,156 800,154 960,114 C1120,74 1280,82 1480,140 L1480,235 L-40,235 Z" fill="url(#hillMidGrad)"/>
+
+          <!-- Warm golden light pools spilled on the snow beneath cottage windows & lamppost (visible on phones too!) -->
+          <ellipse class="snow-pool" cx="252" cy="138" rx="68" ry="20" fill="url(#winLightPool)"/>
+          <ellipse class="snow-pool" cx="586" cy="154" rx="60" ry="18" fill="url(#winLightPool)"/>
+          <ellipse class="snow-pool" cx="872" cy="152" rx="76" ry="22" fill="url(#winLightPool)"/>
+          <ellipse class="snow-pool" cx="1172" cy="146" rx="92" ry="26" fill="url(#winLightPool)"/>
+
+          <!-- Left Distant Cozy Cottage (desktop & tablet) -->
+          <g transform="translate(214, 78)">
+            <!-- Chimney + gently drifting smoke puffs -->
+            <rect x="46" y="-8" width="12" height="22" rx="2" fill="#9E1B28"/>
+            <rect x="44" y="-12" width="16" height="5" rx="2.5" fill="#FFFFFF"/>
+            <g class="chimney-smoke" transform="translate(52, -16)">
+              <circle class="smoke-puff sp-1" cx="0" cy="0" r="6" fill="#E8F1EF"/>
+              <circle class="smoke-puff sp-2" cx="4" cy="-8" r="8" fill="#E8F1EF"/>
+              <circle class="smoke-puff sp-3" cx="9" cy="-18" r="10" fill="#E8F1EF"/>
+            </g>
+            <!-- Timber cream walls -->
+            <rect x="0" y="18" width="64" height="44" rx="4" fill="#F8F0DF"/>
+            <rect x="0" y="18" width="18" height="44" rx="3" fill="#E9DEC8" opacity="0.55"/>
+            <!-- Crimson snow-covered roof -->
+            <polygon points="-8,22 32,-10 72,22" fill="#C72434"/>
+            <path d="M-10,22 C6,10 18,-6 32,-12 C46,-6 58,10 74,22" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M-7,23 C12,26 24,20 34,24 C48,20 60,26 70,22" fill="none" stroke="#E5F1EE" stroke-width="4" stroke-linecap="round"/>
+            <!-- Door with tiny holly wreath -->
+            <rect x="26" y="34" width="14" height="28" rx="4" fill="#1F7A46"/>
+            <circle cx="33" cy="44" r="4" fill="none" stroke="#4DC47B" stroke-width="2"/>
+            <circle cx="33" cy="41" r="1.3" fill="#D62839"/>
+            <circle cx="36.5" cy="50" r="1.4" fill="#FFC94D"/>
+            <!-- Glowing warm windows -->
+            <g class="cottage-window">
+              <rect x="6" y="29" width="14" height="14" rx="3" fill="url(#winWarm)"/>
+              <rect x="44" y="29" width="14" height="14" rx="3" fill="url(#winWarm)"/>
+            </g>
+            <path d="M13,29 V43 M6,36 H20 M51,29 V43 M44,36 H58" stroke="#9E1B28" stroke-width="1.6"/>
+          </g>
+
+          <!-- Decorated Village Pines (left side) -->
+          <use href="#deco-tree" transform="translate(108, 92) scale(1.02)"/>
+          <use href="#deco-tree" transform="translate(166, 108) scale(0.76)"/>
+
+          <!-- Center-Left Lamppost & Waving Santa (visible even on 360px phone!) -->
+          <g transform="translate(586, 98)">
+            <circle class="lamp-glow" cx="0" cy="4" r="28" fill="url(#lampHalo)"/>
+            <rect x="-2.5" y="10" width="5" height="54" rx="2" fill="#17382F"/>
+            <path d="M-7,12 L7,12 L5,0 L-5,0 Z" fill="#FFF3BD"/>
+            <path d="M-9,0 L0,-8 L9,0 Z" fill="#17382F"/>
+            <rect x="-7" y="60" width="14" height="5" rx="2" fill="#17382F"/>
+          </g>
+
+          <!-- Friendly Waving Santa standing on the snowy hill -->
+          <g class="hill-santa" id="hill-santa" transform="translate(540, 114)">
+            <ellipse cx="0" cy="44" rx="18" ry="6" fill="#9BBDB7" opacity="0.5"/>
+            <ellipse cx="0" cy="28" rx="16" ry="18" fill="#D62839"/>
+            <rect x="-15" y="26" width="30" height="6" rx="3" fill="#0F2A20"/>
+            <rect x="-4" y="25" width="8" height="8" rx="2" fill="#FFC94D"/>
+            <g class="santa-wave-arm">
+              <path d="M11 19 Q24 9 26 1" fill="none" stroke="#D62839" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="26" cy="0" r="5" fill="#FFFFFF"/>
+            </g>
+            <path d="M-11 20 Q-20 28 -18 35" fill="none" stroke="#D62839" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="-18" cy="36" r="4.5" fill="#FFFFFF"/>
+            <circle cx="0" cy="5" r="12" fill="#FFE0C2"/>
+            <circle cx="-5" cy="7" r="2.6" fill="#EF5B68" opacity="0.5"/>
+            <circle cx="5" cy="7" r="2.6" fill="#EF5B68" opacity="0.5"/>
+            <path d="M-11 8 C-11 22 11 22 11 8 Z" fill="#FFFFFF"/>
+            <circle cx="-4" cy="3" r="1.6" fill="#0F2A20"/>
+            <circle cx="4" cy="3" r="1.6" fill="#0F2A20"/>
+            <path d="M-12 -2 Q0 -21 13 -3 Z" fill="#D62839"/>
+            <rect x="-13" y="-5" width="26" height="6" rx="3" fill="#FFFFFF"/>
+            <circle cx="15" cy="-5" r="4" fill="#FFFFFF"/>
+          </g>
+
+          <!-- Charming Center-Right Village Cottage (visible even on 360x640 mobile!) -->
+          <g transform="translate(840, 106) scale(0.76)">
+            <rect x="52" y="-8" width="13" height="22" rx="2" fill="#9E1B28"/>
+            <rect x="50" y="-12" width="17" height="5" rx="2.5" fill="#FFFFFF"/>
+            <g class="chimney-smoke" transform="translate(58, -16)">
+              <circle class="smoke-puff sp-1" cx="0" cy="0" r="6" fill="#E8F1EF"/>
+              <circle class="smoke-puff sp-2" cx="5" cy="-8" r="8" fill="#E8F1EF"/>
+              <circle class="smoke-puff sp-3" cx="10" cy="-18" r="10" fill="#E8F1EF"/>
+            </g>
+            <rect x="0" y="18" width="76" height="46" rx="5" fill="#FBF4E6"/>
+            <polygon points="-9,22 38,-12 85,22" fill="#D62839"/>
+            <path d="M-11,22 C10,8 24,-8 38,-14 C52,-8 66,8 87,22" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+            <rect x="31" y="34" width="14" height="30" rx="4" fill="#1E7B46"/>
+            <circle cx="38" cy="43" r="4" fill="none" stroke="#53CA80" stroke-width="2"/>
+            <g class="cottage-window">
+              <rect x="8" y="30" width="16" height="15" rx="2.5" fill="url(#winWarm)"/>
+              <rect x="52" y="30" width="16" height="15" rx="2.5" fill="url(#winWarm)"/>
+            </g>
+            <path d="M16,30 V45 M8,37.5 H24 M60,30 V45 M52,37.5 H68" stroke="#9E1B28" stroke-width="1.6"/>
+          </g>
+
+          <!-- Right Hero Storybook Cottage -->
+          <g transform="translate(1124, 68)">
+            <rect x="64" y="-10" width="16" height="28" rx="2" fill="#A01C29"/>
+            <rect x="61" y="-15" width="22" height="6" rx="3" fill="#FFFFFF"/>
+            <g class="chimney-smoke" transform="translate(72, -19)">
+              <circle class="smoke-puff sp-1" cx="0" cy="0" r="7" fill="#E8F1EF"/>
+              <circle class="smoke-puff sp-2" cx="6" cy="-10" r="9" fill="#E8F1EF"/>
+              <circle class="smoke-puff sp-3" cx="12" cy="-22" r="12" fill="#E8F1EF"/>
+            </g>
+            <!-- Cozy cream house body -->
+            <rect x="0" y="20" width="94" height="54" rx="5" fill="#FBF4E6"/>
+            <rect x="0" y="20" width="26" height="54" rx="4" fill="#EBE0C9" opacity="0.45"/>
+            <!-- Soft glowing wreath + roof overhang shadow -->
+            <rect x="0" y="20" width="94" height="7" fill="#C9B99B" opacity="0.45"/>
+            <!-- Crimson pitched roof + thick sculpted snowdrift -->
+            <polygon points="-10,25 47,-18 104,25" fill="#D62839"/>
+            <path d="M-12,25 C10,10 26,-12 47,-20 C68,-12 84,10 106,25" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+            <!-- Arched green front door -->
+            <path d="M37,74 L37,48 A10,10 0 0 1 57,48 L57,74 Z" fill="#1E7B46"/>
+            <circle cx="47" cy="52" r="5" fill="none" stroke="#53CA80" stroke-width="2.2"/>
+            <circle cx="47" cy="48" r="1.4" fill="#D62839"/>
+            <circle cx="53" cy="60" r="1.8" fill="#FFC94D"/>
+            <!-- Warm glowing multi-pane windows -->
+            <g class="cottage-window">
+              <rect x="8" y="34" width="20" height="19" rx="3" fill="url(#winWarm)"/>
+              <rect x="66" y="34" width="20" height="19" rx="3" fill="url(#winWarm)"/>
+              <!-- Attic round warm window -->
+              <circle cx="47" cy="12" r="7.5" fill="url(#winWarm)"/>
+            </g>
+            <path d="M18,34 V53 M8,43.5 H28 M76,34 V53 M66,43.5 H86 M47,4.5 V19.5 M39.5,12 H54.5" stroke="#A01C29" stroke-width="1.8"/>
+            <!-- Window snow sills -->
+            <rect x="6" y="52" width="24" height="4" rx="2" fill="#FFFFFF"/>
+            <rect x="64" y="52" width="24" height="4" rx="2" fill="#FFFFFF"/>
+          </g>
+
+          <!-- Decorated pine right of cottage -->
+          <use href="#deco-tree" transform="translate(1284, 88) scale(1.1)"/>
+          <use href="#deco-tree" transform="translate(1354, 108) scale(0.8)"/>
+
+          <!-- Smooth foreground white snowy hill (continuous cubic Bézier — ZERO sharp points!) -->
+          <path d="M-40,174 C180,126 420,148 720,164 C1000,178 1220,128 1480,162 L1480,235 L-40,235 Z" fill="url(#hillNearGrad)"/>
+          <!-- Subtle additive firework light reflection across the snow hills -->
+          <path class="snow-light-wash" id="snow-light-wash" d="M-40,174 C180,126 420,148 720,164 C1000,178 1220,128 1480,162 L1480,235 L-40,235 Z" fill="url(#snowWashGrad)"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Layer 4: Foreground candy canes with mathematically continuous helical peppermint stripes -->
+    <div class="parallax-layer foreground-layer" id="layer-fg">
+      <svg class="candy-cane cane-left" viewBox="0 0 80 180" aria-hidden="true">
+        <defs>
+          <clipPath id="caneClipL">
+            <path d="M54 172 L54 46 A20 20 0 0 0 14 46 L14 60" fill="none" stroke="#FFFFFF" stroke-width="23" stroke-linecap="round"/>
+          </clipPath>
+          <linearGradient id="caneShadeL" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#0F2A20" stop-opacity="0.22"/>
+            <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0"/>
+            <stop offset="82%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#0F2A20" stop-opacity="0.18"/>
+          </linearGradient>
+        </defs>
+        <path d="M54 172 L54 46 A20 20 0 0 0 14 46 L14 60" fill="none" stroke="#FFFBF5" stroke-width="23" stroke-linecap="round"/>
+        <g clip-path="url(#caneClipL)">
+          <path fill="#D62839" d="M68.5,176L63.7,176L58.8,176L54,176L49.2,176L44.3,174L39.5,170L39.5,160.5L44.3,164.5L49.2,168.5L54,172.5L58.8,176L63.7,176L68.5,176Z M68.5,171L63.7,167L58.8,163L54,159L49.2,155L44.3,151L39.5,147L39.5,137.5L44.3,141.5L49.2,145.5L54,149.5L58.8,153.5L63.7,157.5L68.5,161.5Z M68.5,148L63.7,144L58.8,140L54,136L49.2,132L44.3,128L39.5,124L39.5,114.5L44.3,118.5L49.2,122.5L54,126.5L58.8,130.5L63.7,134.5L68.5,138.5Z M68.5,125L63.7,121L58.8,117L54,113L49.2,109L44.3,105L39.5,101L39.5,91.5L44.3,95.5L49.2,99.5L54,103.5L58.8,107.5L63.7,111.5L68.5,115.5Z M68.5,102L63.7,98L58.8,94L54,90L49.2,86L44.3,82L39.5,78L39.5,68.5L44.3,72.5L49.2,76.5L54,80.5L58.8,84.5L63.7,88.5L68.5,92.5Z M68.5,79L63.7,75L58.8,71L54,67L49.2,63L44.3,59L39.5,55L39.5,45.9L44.3,49.5L49.2,53.5L54,57.5L58.8,61.5L63.7,65.5L68.5,69.5Z M68.5,56L63.7,52L58.8,48L53.9,44L48.5,41.5L43.1,41.1L38.2,42.5L36.1,40.9L39.8,37.5L44.8,35.4L50.8,35.1L57.1,36.9L63.2,40.8L68.5,46.5Z M61.4,25.1L53.6,23.7L46.3,24.5L40.3,27L35.8,30.9L33.2,35.7L32.5,40.7L30.2,42L28.6,37.2L28.7,31.8L30.9,26.2L35.1,21.2L41.2,17.2L48.8,14.9Z M26.1,12.4L21.6,19L19.4,25.9L19.3,32.5L21,38.2L24.3,42.5L28.6,45.2L28.5,52.6L23.7,48.7L18.9,45L14.7,40.7L11.8,34.8L10.7,27.7L11.6,19.7Z M0.1,39.5L4.3,46.2L9.2,50.2L14,54.2L18.8,58.2L23.7,62.2L28.5,66.1L28.5,68L23.7,68L18.8,67.7L14,63.7L9.2,59.7L4.3,55.7L-0.5,51.7Z"/>
+          <path fill="#9E1A28" opacity="0.55" d="M68.5,176L62.7,175.2L56.9,170.4L51.1,165.6L45.3,160.8L39.5,156L39.5,153.4L45.3,158.2L51.1,163L56.9,167.8L62.7,172.6L68.5,176Z M68.5,157L62.7,152.2L56.9,147.4L51.1,142.6L45.3,137.8L39.5,133L39.5,130.4L45.3,135.2L51.1,140L56.9,144.8L62.7,149.6L68.5,154.4Z M68.5,134L62.7,129.2L56.9,124.4L51.1,119.6L45.3,114.8L39.5,110L39.5,107.4L45.3,112.2L51.1,117L56.9,121.8L62.7,126.6L68.5,131.4Z M68.5,111L62.7,106.2L56.9,101.4L51.1,96.6L45.3,91.8L39.5,87L39.5,84.4L45.3,89.2L51.1,94L56.9,98.8L62.7,103.6L68.5,108.4Z M68.5,88L62.7,83.2L56.9,78.4L51.1,73.6L45.3,68.8L39.5,64L39.5,61.4L45.3,66.2L51.1,71L56.9,75.8L62.7,80.6L68.5,85.4Z M68.5,65L62.7,60.2L56.9,55.4L51.1,50.6L45.3,45.9L39.3,44.6L39.1,44L45.2,44.4L51.1,48L56.9,52.8L62.7,57.6L68.5,62.4Z M67.8,39.1L60,33.8L51.8,31.6L44.4,32.4L38.5,35.6L34.9,40.6L34.2,40.5L37.1,35.1L42.5,31.2L49.8,29.4L58.2,30.5L66.6,34.8Z M41.5,12.3L33.4,17.3L28.1,23.9L25.8,31L26.4,37.6L29.4,42.9L29.1,43.5L25.4,38.7L23.9,32.2L25.3,24.8L29.7,17.6L37.1,11.6Z M6.3,25.4L7.6,34.8L11.4,42.3L16.9,47.6L22.7,52.4L28.5,57.1L28.5,59.7L22.7,55L16.9,50.2L11.1,45.3L6.3,38.3L3.9,29.1Z M-0.5,56.2L5.3,61L11.1,65.8L16.9,68L22.7,68L28.5,68L28.5,68L22.7,68L16.9,68L11.1,68L5.3,63.6L-0.5,58.8Z"/>
+          <!-- Cylindrical shading -->
+          <path d="M54 172 L54 46 A20 20 0 0 0 14 46 L14 60" fill="none" stroke="url(#caneShadeL)" stroke-width="23" stroke-linecap="round"/>
+          <!-- Continuous blown-sugar glossy highlight following the full curve -->
+          <path d="M48.5 166 L48.5 46 A14.5 14.5 0 0 0 19.5 46 L19.5 57" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" opacity="0.62"/>
+          <path d="M49 162 L49 46 A15 15 0 0 0 21 39" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.88"/>
+        </g>
+      </svg>
+      <svg class="candy-cane cane-right" viewBox="0 0 80 180" aria-hidden="true">
+        <defs>
+          <clipPath id="caneClipR">
+            <path d="M26 172 L26 46 A20 20 0 0 1 66 46 L66 60" fill="none" stroke="#FFFFFF" stroke-width="23" stroke-linecap="round"/>
+          </clipPath>
+          <linearGradient id="caneShadeR" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#0F2A20" stop-opacity="0.18"/>
+            <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+            <stop offset="56%" stop-color="#FFFFFF" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#0F2A20" stop-opacity="0.22"/>
+          </linearGradient>
+        </defs>
+        <path d="M26 172 L26 46 A20 20 0 0 1 66 46 L66 60" fill="none" stroke="#FFFBF5" stroke-width="23" stroke-linecap="round"/>
+        <g clip-path="url(#caneClipR)">
+          <path fill="#D62839" d="M11.5,176L16.3,176L21.2,176L26,176L30.8,176L35.7,174L40.5,170L40.5,160.5L35.7,164.5L30.8,168.5L26,172.5L21.2,176L16.3,176L11.5,176Z M11.5,171L16.3,167L21.2,163L26,159L30.8,155L35.7,151L40.5,147L40.5,137.5L35.7,141.5L30.8,145.5L26,149.5L21.2,153.5L16.3,157.5L11.5,161.5Z M11.5,148L16.3,144L21.2,140L26,136L30.8,132L35.7,128L40.5,124L40.5,114.5L35.7,118.5L30.8,122.5L26,126.5L21.2,130.5L16.3,134.5L11.5,138.5Z M11.5,125L16.3,121L21.2,117L26,113L30.8,109L35.7,105L40.5,101L40.5,91.5L35.7,95.5L30.8,99.5L26,103.5L21.2,107.5L16.3,111.5L11.5,115.5Z M11.5,102L16.3,98L21.2,94L26,90L30.8,86L35.7,82L40.5,78L40.5,68.5L35.7,72.5L30.8,76.5L26,80.5L21.2,84.5L16.3,88.5L11.5,92.5Z M11.5,79L16.3,75L21.2,71L26,67L30.8,63L35.7,59L40.5,55L40.5,45.9L35.7,49.5L30.8,53.5L26,57.5L21.2,61.5L16.3,65.5L11.5,69.5Z M11.5,56L16.3,52L21.2,48L26.1,44L31.5,41.5L36.9,41.1L41.8,42.5L43.9,40.9L40.2,37.5L35.2,35.4L29.2,35.1L22.9,36.9L16.8,40.8L11.5,46.5Z M18.6,25.1L26.4,23.7L33.7,24.5L39.7,27L44.2,30.9L46.8,35.7L47.5,40.7L49.8,42L51.4,37.2L51.3,31.8L49.1,26.2L44.9,21.2L38.8,17.2L31.2,14.9Z M53.9,12.4L58.4,19L60.6,25.9L60.7,32.5L59,38.2L55.7,42.5L51.4,45.2L51.5,52.6L56.3,48.7L61.1,45L65.3,40.7L68.2,34.8L69.3,27.7L68.4,19.7Z M79.9,39.5L75.7,46.2L70.8,50.2L66,54.2L61.2,58.2L56.3,62.2L51.5,66.1L51.5,68L56.3,68L61.2,67.7L66,63.7L70.8,59.7L75.7,55.7L80.5,51.7Z"/>
+          <path fill="#9E1A28" opacity="0.55" d="M11.5,176L17.3,175.2L23.1,170.4L28.9,165.6L34.7,160.8L40.5,156L40.5,153.4L34.7,158.2L28.9,163L23.1,167.8L17.3,172.6L11.5,176Z M11.5,157L17.3,152.2L23.1,147.4L28.9,142.6L34.7,137.8L40.5,133L40.5,130.4L34.7,135.2L28.9,140L23.1,144.8L17.3,149.6L11.5,154.4Z M11.5,134L17.3,129.2L23.1,124.4L28.9,119.6L34.7,114.8L40.5,110L40.5,107.4L34.7,112.2L28.9,117L23.1,121.8L17.3,126.6L11.5,131.4Z M11.5,111L17.3,106.2L23.1,101.4L28.9,96.6L34.7,91.8L40.5,87L40.5,84.4L34.7,89.2L28.9,94L23.1,98.8L17.3,103.6L11.5,108.4Z M11.5,88L17.3,83.2L23.1,78.4L28.9,73.6L34.7,68.8L40.5,64L40.5,61.4L34.7,66.2L28.9,71L23.1,75.8L17.3,80.6L11.5,85.4Z M11.5,65L17.3,60.2L23.1,55.4L28.9,50.6L34.7,45.9L40.7,44.6L40.9,44L34.8,44.4L28.9,48L23.1,52.8L17.3,57.6L11.5,62.4Z M12.2,39.1L20,33.8L28.2,31.6L35.6,32.4L41.5,35.6L45.1,40.6L45.8,40.5L42.9,35.1L37.5,31.2L30.2,29.4L21.8,30.5L13.4,34.8Z M38.5,12.3L46.6,17.3L51.9,23.9L54.2,31L53.6,37.6L50.6,42.9L50.9,43.5L54.6,38.7L56.1,32.2L54.7,24.8L50.3,17.6L42.9,11.6Z M73.7,25.4L72.4,34.8L68.6,42.3L63.1,47.6L57.3,52.4L51.5,57.1L51.5,59.7L57.3,55L63.1,50.2L68.9,45.3L73.7,38.3L76.1,29.1Z M80.5,56.2L74.7,61L68.9,65.8L63.1,68L57.3,68L51.5,68L51.5,68L57.3,68L63.1,68L68.9,68L74.7,63.6L80.5,58.8Z"/>
+          <path d="M26 172 L26 46 A20 20 0 0 1 66 46 L66 60" fill="none" stroke="url(#caneShadeR)" stroke-width="23" stroke-linecap="round"/>
+          <path d="M20.5 166 L20.5 46 A25.5 25.5 0 0 1 59.5 34" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.58"/>
+          <path d="M21 162 L21 46 A25 25 0 0 1 54 27" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.86"/>
+        </g>
+      </svg>
+      <span class="cane-mound mound-left" aria-hidden="true"></span>
+      <span class="cane-mound mound-right" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <!-- Santa's Sleigh & 3 Prancing Reindeer (opening scene, loading loop, and locking flyby!) -->
+  <div class="sleigh-track" id="sleigh-track" aria-hidden="true">
+    <div class="sleigh-actor" id="sleigh-actor">
+      <svg class="sleigh-svg" viewBox="0 0 360 90" width="320" height="80">
+        <!-- Golden reins connecting sleigh to 3 leaping reindeer -->
+        <path d="M116,46 C150,52 178,44 206,38 C236,34 264,34 304,30" fill="none" stroke="#FFC94D" stroke-width="1.8" stroke-linecap="round" opacity="0.88"/>
+        <path d="M116,50 C150,58 184,52 212,44 C242,40 272,40 310,36" fill="none" stroke="#FFE299" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.72"/>
+
+        <!-- ornate crimson & gold sleigh runners -->
+        <path d="M22,74 C56,82 98,80 124,66 C133,61 136,52 132,46 C128,42 122,45 123,51" fill="none" stroke="#FFC94D" stroke-width="4" stroke-linecap="round"/>
+        <path d="M40,62 L40,74 M94,61 L94,72" stroke="#D49A1A" stroke-width="3.2" stroke-linecap="round"/>
+
+        <!-- Sleigh body with curved scroll trim -->
+        <path d="M16,42 C18,30 34,26 46,38 C56,48 84,48 96,42 C108,36 122,34 126,44 C128,54 116,65 100,66 L34,66 C20,66 14,54 16,42 Z" fill="#D62839"/>
+        <path d="M22,44 C34,54 88,54 118,45" fill="none" stroke="#FFC94D" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M28,60 L102,60" stroke="#9E1B28" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+
+        <!-- Overflowing emerald toy sack + candy cane + mini box -->
+        <ellipse cx="44" cy="36" rx="16" ry="14" fill="#23844D"/>
+        <path d="M36,24 C40,18 48,18 52,24" fill="none" stroke="#FFC94D" stroke-width="3"/>
+        <rect x="34" y="16" width="11" height="10" rx="2" fill="#FFC94D" transform="rotate(-14 39 21)"/>
+        <path d="M51,26 L55,12" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M51,26 L55,12" stroke="#D62839" stroke-width="3.5" stroke-dasharray="3 3" stroke-linecap="round"/>
+
+        <!-- Cheerful Santa inside sleigh with wind-swept hat -->
+        <circle cx="78" cy="27" r="10.5" fill="#FFE0C2"/>
+        <path d="M68,29 C68,42 88,42 88,29 Z" fill="#FFFFFF"/>
+        <circle cx="81" cy="25" r="1.6" fill="#0F2A20"/>
+        <circle cx="84" cy="28" r="2.2" fill="#EF5B68" opacity="0.65"/>
+        <path d="M66,22 C74,6 88,6 92,19 L59,18 Z" fill="#D62839"/>
+        <rect x="66" y="19" width="24" height="5.5" rx="2.75" fill="#FFFFFF"/>
+        <circle cx="57" cy="18" r="4.2" fill="#FFFFFF"/>
+        <!-- Tiny waving arm -->
+        <path d="M88,36 Q98,28 104,22" fill="none" stroke="#D62839" stroke-width="6.5" stroke-linecap="round"/>
+        <circle cx="105" cy="21" r="3.6" fill="#FFFFFF"/>
+
+        <!-- Reindeer 1 (back) — outer group positions, inner group animates bounding gait! -->
+        <g transform="translate(174, 34)">
+          <g class="rd rd-1">
+            <path d="M16,-14 L18,-26 M18,-22 L23,-25 M18,-20 L13,-24" stroke="#5A331C" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="0" cy="4" rx="15" ry="7.5" fill="#8E5634" transform="rotate(-8)"/>
+            <path d="M10,0 L18,-10" stroke="#8E5634" stroke-width="6.5" stroke-linecap="round"/>
+            <ellipse cx="21" cy="-12" rx="7.5" ry="4.8" fill="#8E5634" transform="rotate(-10 21 -12)"/>
+            <path d="M-12,8 L-22,19 M-6,9 L-14,22 M8,7 L18,16 M12,5 L24,10" stroke="#6E3F24" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M-14,1 C-19,0 -19,-4 -15,-3" fill="#FFF2E6"/>
+            <circle cx="14" cy="-2" r="2.6" fill="#FFC94D"/>
+          </g>
+        </g>
+
+        <!-- Reindeer 2 (mid) -->
+        <g transform="translate(238, 28)">
+          <g class="rd rd-2">
+            <path d="M16,-14 L18,-26 M18,-22 L23,-25 M18,-20 L13,-24" stroke="#5A331C" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="0" cy="4" rx="15.5" ry="7.8" fill="#9D603B" transform="rotate(-10)"/>
+            <path d="M10,0 L18,-10" stroke="#9D603B" stroke-width="6.5" stroke-linecap="round"/>
+            <ellipse cx="21" cy="-12" rx="7.5" ry="4.8" fill="#9D603B" transform="rotate(-10 21 -12)"/>
+            <path d="M-12,8 L-23,18 M-5,9 L-13,22 M8,7 L19,15 M12,5 L24,9" stroke="#754528" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M-14,1 C-19,0 -19,-4 -15,-3" fill="#FFF2E6"/>
+            <circle cx="14" cy="-2" r="2.8" fill="#FFC94D"/>
+          </g>
+        </g>
+
+        <!-- Lead Reindeer (Rudolph with gentle warm glowing red nose!) -->
+        <g transform="translate(302, 24)">
+          <g class="rd rd-3">
+            <path d="M16,-14 L18,-28 M18,-23 L25,-26 M18,-21 L12,-25 M14,-13 L11,-24" stroke="#5A331C" stroke-width="2.1" stroke-linecap="round"/>
+            <ellipse cx="0" cy="4" rx="16" ry="8" fill="#A86942" transform="rotate(-12)"/>
+            <path d="M10,0 L19,-11" stroke="#A86942" stroke-width="6.8" stroke-linecap="round"/>
+            <ellipse cx="22" cy="-13" rx="8" ry="5" fill="#A86942" transform="rotate(-8 22 -13)"/>
+            <path d="M-12,8 L-24,18 M-5,9 L-12,23 M9,7 L20,16 M13,5 L25,9" stroke="#7D4A2B" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M-15,0 C-20,-1 -20,-5 -15,-4" fill="#FFF2E6"/>
+            <circle cx="15" cy="-2" r="3" fill="#FFC94D"/>
+            <!-- Glowing ruby nose -->
+            <circle cx="30" cy="-13" r="9" fill="#FF5C6C" opacity="0.38"/>
+            <circle cx="30" cy="-13" r="3.4" fill="#FF3B4D"/>
+            <circle cx="29" cy="-14" r="1.1" fill="#FFFFFF" opacity="0.85"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Parachute Gift Drop actor (opening scene only) -->
+  <div class="parachute-drop" id="parachute-drop" aria-hidden="true" hidden>
+    <div class="chute-canopy" id="chute-canopy">
+      <svg viewBox="0 0 110 88" width="104" height="84">
+        <line x1="16" y1="42" x2="46" y2="86" stroke="#FFE299" stroke-width="1.6"/>
+        <line x1="36" y1="44" x2="50" y2="86" stroke="#FFE299" stroke-width="1.5"/>
+        <line x1="55" y1="45" x2="55" y2="86" stroke="#FFE299" stroke-width="1.4"/>
+        <line x1="74" y1="44" x2="60" y2="86" stroke="#FFE299" stroke-width="1.5"/>
+        <line x1="94" y1="42" x2="64" y2="86" stroke="#FFE299" stroke-width="1.6"/>
+        <!-- Striped red & ivory canopy panels -->
+        <path d="M10,44 A45,42 0 0 1 100,44 Q88,38 76,44 Q65,38 55,44 Q45,38 34,44 Q22,38 10,44 Z" fill="#FFFFFF"/>
+        <path d="M10,44 A45,42 0 0 1 36,10 L34,44 Q22,38 10,44 Z" fill="#D62839"/>
+        <path d="M44,5 A45,42 0 0 1 66,5 L66,42 Q55,37 44,42 Z" fill="#D62839"/>
+        <path d="M74,10 A45,42 0 0 1 100,44 Q88,38 76,44 Z" fill="#D62839"/>
+        <path d="M10,44 A45,42 0 0 1 100,44" fill="none" stroke="#FFC94D" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="chute-gift">
+      <svg viewBox="0 0 58 56" width="54" height="52">
+        <rect x="6" y="18" width="46" height="34" rx="4" fill="#D62839"/>
+        <rect x="24" y="18" width="10" height="34" fill="#FFFFFF"/>
+        <rect x="26.5" y="18" width="5" height="34" fill="#FFC94D"/>
+        <rect x="3" y="11" width="52" height="10" rx="3" fill="#EC3E4F"/>
+        <rect x="24" y="11" width="10" height="10" fill="#FFFFFF"/>
+        <rect x="26.5" y="11" width="5" height="10" fill="#FFC94D"/>
+        <ellipse cx="22" cy="8" rx="8" ry="5" transform="rotate(-18 22 8)" fill="#FFC94D"/>
+        <ellipse cx="36" cy="8" rx="8" ry="5" transform="rotate(18 36 8)" fill="#FFE08A"/>
+        <circle cx="29" cy="9" r="3.8" fill="#FFFFFF"/>
+      </svg>
+    </div>
   </div>
 
   <!-- Demo toolbar (hidden unless ?demo=1 is active) -->
@@ -54,163 +523,149 @@
     </div>
   </div>
 
-  <!-- Top Pine Garland with swaying red & gold baubles and alternating lights -->
-  <div class="garland-wrap" aria-hidden="true">
-    <svg class="garland-svg" viewBox="0 0 1200 112" preserveAspectRatio="xMidYMin slice">
-      <!-- Garland shadows -->
-      <path d="M-20 12 Q150 56 300 22 Q450 56 600 22 Q750 56 900 22 Q1050 56 1220 12 L1220 0 L-20 0 Z" fill="#175431"></path>
-      <!-- Main lush green scalloped garland -->
-      <path d="M-20 6 Q150 48 300 14 Q450 48 600 14 Q750 48 900 14 Q1050 48 1220 6 L1220 -6 L-20 -6 Z" fill="#2E9E5B"></path>
-      <!-- Highlight ridges -->
-      <path d="M10 10 Q150 38 290 12 M310 12 Q450 38 590 12 M610 12 Q750 38 890 12 M910 12 Q1050 38 1190 10" fill="none" stroke="#4DC47B" stroke-width="5" stroke-linecap="round" opacity="0.55"></path>
-      <!-- Hanging lights (alternating glow) -->
-      <g class="garland-lights">
-        <circle class="g-light gl-a" cx="95" cy="30" r="6" fill="#FFC94D"></circle>
-        <circle class="g-light gl-b" cx="215" cy="32" r="6" fill="#FFFFFF"></circle>
-        <circle class="g-light gl-c" cx="385" cy="30" r="6" fill="#FFC94D"></circle>
-        <circle class="g-light gl-a" cx="515" cy="32" r="6" fill="#FFFFFF"></circle>
-        <circle class="g-light gl-b" cx="685" cy="30" r="6" fill="#FFC94D"></circle>
-        <circle class="g-light gl-c" cx="815" cy="32" r="6" fill="#FFFFFF"></circle>
-        <circle class="g-light gl-a" cx="985" cy="30" r="6" fill="#FFC94D"></circle>
-        <circle class="g-light gl-b" cx="1105" cy="32" r="6" fill="#FFFFFF"></circle>
+  <!-- Redesigned Layered Botanical Pine Garland with Ribbon, Berries, Bows & Warm Bulbs -->
+  <div class="garland-wrap" id="garland-wrap" aria-hidden="true">
+    <svg class="garland-svg" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMin slice">
+      <defs>
+        <radialGradient id="bulbHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFE699" stop-opacity="0.92"/>
+          <stop offset="40%" stop-color="#FFC94D" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#FFC94D" stop-opacity="0"/>
+        </radialGradient>
+        <!-- Individual layered pine needle tufts (dark spruce, emerald, sunlit tip) -->
+        <g id="tuft-dark">
+          <path d="M0,0 L-18,-10 M0,0 L-14,-16 M0,0 L-6,-20 M0,0 L3,-20 M0,0 L11,-17 M0,0 L18,-9 M0,0 L-18,9 M0,0 L-11,18 M0,0 L-2,21 M0,0 L7,19 M0,0 L15,14 M0,0 L20,5" stroke="#0C3B24" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M-12,-6 L-6,12 M4,-12 L10,10" stroke="#135232" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        <g id="tuft-mid">
+          <path d="M0,0 L-19,-7 M0,0 L-13,-17 M0,0 L-3,-21 M0,0 L8,-18 M0,0 L17,-11 M0,0 L-17,12 M0,0 L-8,20 M0,0 L2,21 M0,0 L12,17 M0,0 L19,7" stroke="#1A6E40" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M-10,-8 L-3,-16 M6,-10 L13,-4 M-8,8 L-2,16 M6,9 L14,4" stroke="#2D965A" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g id="tuft-lit">
+          <path d="M0,0 L-16,-9 M0,0 L-9,-18 M0,0 L2,-20 M0,0 L12,-15 M0,0 L17,-5 M0,0 L-15,10 M0,0 L-6,18 M0,0 L5,19 M0,0 L14,13" stroke="#2E9E5B" stroke-width="3.1" stroke-linecap="round"/>
+          <path d="M-10,-5 L-5,-14 M6,-9 L11,-12 M-5,8 L1,14" stroke="#5ED188" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+        </g>
+        <!-- Glossy holly berry cluster with twin leaves -->
+        <g id="holly-cluster">
+          <path d="M-2,0 C-12,-2 -18,-10 -22,-8 C-18,-2 -14,2 -18,8 C-12,6 -6,4 -2,0 Z" fill="#1E7B46"/>
+          <path d="M2,0 C12,-2 18,-10 22,-8 C18,-2 14,2 18,8 C12,6 6,4 2,0 Z" fill="#2A9858"/>
+          <circle cx="-4" cy="1" r="4.8" fill="#C91F30"/>
+          <circle cx="4" cy="1" r="4.8" fill="#E02D3E"/>
+          <circle cx="0" cy="-4.5" r="4.8" fill="#D62839"/>
+          <circle cx="-5.5" cy="-0.5" r="1.4" fill="#FFFFFF" opacity="0.8"/>
+          <circle cx="2.5" cy="-0.5" r="1.4" fill="#FFFFFF" opacity="0.8"/>
+          <circle cx="-1.5" cy="-6" r="1.4" fill="#FFFFFF" opacity="0.8"/>
+        </g>
+        <!-- Plush crimson velvet bow pinned at swag peaks -->
+        <g id="garland-bow">
+          <path d="M-2,2 C-16,16 -22,30 -24,38 L-14,34 L-10,40 C-8,26 -4,14 -1,4 Z" fill="#B51C2B"/>
+          <path d="M2,2 C16,16 22,30 24,38 L14,34 L10,40 C8,26 4,14 1,4 Z" fill="#D62839"/>
+          <path d="M-2,0 C-18,-14 -34,-6 -30,8 C-26,18 -10,12 -2,2 Z" fill="#E03142"/>
+          <path d="M2,0 C18,-14 34,-6 30,8 C26,18 10,12 2,2 Z" fill="#E03142"/>
+          <path d="M-6,1 C-16,-6 -24,-2 -22,6 C-19,10 -10,6 -6,2 Z" fill="#9E1825" opacity="0.45"/>
+          <path d="M6,1 C16,-6 24,-2 22,6 C19,10 10,6 6,2 Z" fill="#9E1825" opacity="0.45"/>
+          <rect x="-6.5" y="-5" width="13" height="12" rx="4" fill="#FFC94D"/>
+          <rect x="-4" y="-3" width="4" height="4" rx="1.5" fill="#FFF3BD" opacity="0.7"/>
+        </g>
+      </defs>
+
+      <!-- Dark evergreen core rope following catenary swags -->
+      <path d="M-20,32 Q180,74 360,26 Q540,68 720,22 Q900,68 1080,26 Q1260,74 1460,32" fill="none" stroke="#0B311E" stroke-width="20" stroke-linecap="round"/>
+
+      <!-- Layered organic pine needle tufts along all 4 swags -->
+      <g>
+        <use href="#tuft-dark" transform="translate(0,36) rotate(2) scale(0.86)"/><use href="#tuft-mid" transform="translate(25.7,41) rotate(25) scale(0.91)"/><use href="#tuft-lit" transform="translate(51.4,45.1) rotate(-12) scale(0.96)"/><use href="#tuft-dark" transform="translate(77.1,48.3) rotate(16) scale(1.01)"/><use href="#tuft-mid" transform="translate(102.9,50.7) rotate(-11) scale(1.05)"/><use href="#tuft-lit" transform="translate(128.6,52.2) rotate(22) scale(1.08)"/><use href="#tuft-dark" transform="translate(154.3,52.8) rotate(-10) scale(1.09)"/><use href="#tuft-mid" transform="translate(180,52.5) rotate(13) scale(1.10)"/><use href="#tuft-lit" transform="translate(205.7,51.3) rotate(-24) scale(1.09)"/><use href="#tuft-dark" transform="translate(231.4,49.3) rotate(5) scale(1.08)"/><use href="#tuft-mid" transform="translate(257.1,46.4) rotate(-22) scale(1.05)"/><use href="#tuft-lit" transform="translate(282.9,42.6) rotate(11) scale(1.01)"/><use href="#tuft-dark" transform="translate(308.6,38) rotate(-21) scale(0.96)"/><use href="#tuft-mid" transform="translate(334.3,32.4) rotate(2) scale(0.91)"/><use href="#tuft-lit" transform="translate(360,26) rotate(-35) scale(0.86)"/>
+        <use href="#tuft-dark" transform="translate(360,26) rotate(23) scale(0.86)"/><use href="#tuft-mid" transform="translate(385.7,31.6) rotate(-4) scale(0.91)"/><use href="#tuft-lit" transform="translate(411.4,36.2) rotate(29) scale(0.96)"/><use href="#tuft-dark" transform="translate(437.1,40) rotate(-3) scale(1.01)"/><use href="#tuft-mid" transform="translate(462.9,42.8) rotate(20) scale(1.05)"/><use href="#tuft-lit" transform="translate(488.6,44.8) rotate(-17) scale(1.08)"/><use href="#tuft-dark" transform="translate(514.3,45.8) rotate(11) scale(1.09)"/><use href="#tuft-mid" transform="translate(540,46) rotate(-16) scale(1.10)"/><use href="#tuft-lit" transform="translate(565.7,45.3) rotate(17) scale(1.09)"/><use href="#tuft-dark" transform="translate(591.4,43.6) rotate(-15) scale(1.08)"/><use href="#tuft-mid" transform="translate(617.1,41.1) rotate(8) scale(1.05)"/><use href="#tuft-lit" transform="translate(642.9,37.7) rotate(-29) scale(1.01)"/><use href="#tuft-dark" transform="translate(668.6,33.3) rotate(-1) scale(0.96)"/><use href="#tuft-mid" transform="translate(694.3,28.1) rotate(-27) scale(0.91)"/><use href="#tuft-lit" transform="translate(720,22) rotate(6) scale(0.86)"/>
+        <use href="#tuft-dark" transform="translate(720,22) rotate(4) scale(0.86)"/><use href="#tuft-mid" transform="translate(745.7,28.1) rotate(27) scale(0.91)"/><use href="#tuft-lit" transform="translate(771.4,33.3) rotate(-9) scale(0.96)"/><use href="#tuft-dark" transform="translate(797.1,37.7) rotate(19) scale(1.01)"/><use href="#tuft-mid" transform="translate(822.9,41.1) rotate(-8) scale(1.05)"/><use href="#tuft-lit" transform="translate(848.6,43.6) rotate(25) scale(1.08)"/><use href="#tuft-dark" transform="translate(874.3,45.3) rotate(-7) scale(1.09)"/><use href="#tuft-mid" transform="translate(900,46) rotate(16) scale(1.10)"/><use href="#tuft-lit" transform="translate(925.7,45.8) rotate(-21) scale(1.09)"/><use href="#tuft-dark" transform="translate(951.4,44.8) rotate(7) scale(1.08)"/><use href="#tuft-mid" transform="translate(977.1,42.8) rotate(-20) scale(1.05)"/><use href="#tuft-lit" transform="translate(1002.9,40) rotate(13) scale(1.01)"/><use href="#tuft-dark" transform="translate(1028.6,36.2) rotate(-19) scale(0.96)"/><use href="#tuft-mid" transform="translate(1054.3,31.6) rotate(4) scale(0.91)"/><use href="#tuft-lit" transform="translate(1080,26) rotate(-33) scale(0.86)"/>
+        <use href="#tuft-dark" transform="translate(1080,26) rotate(25) scale(0.86)"/><use href="#tuft-mid" transform="translate(1105.7,32.4) rotate(-2) scale(0.91)"/><use href="#tuft-lit" transform="translate(1131.4,38) rotate(31) scale(0.96)"/><use href="#tuft-dark" transform="translate(1157.1,42.6) rotate(-1) scale(1.01)"/><use href="#tuft-mid" transform="translate(1182.9,46.4) rotate(22) scale(1.05)"/><use href="#tuft-lit" transform="translate(1208.6,49.3) rotate(-15) scale(1.08)"/><use href="#tuft-dark" transform="translate(1234.3,51.3) rotate(14) scale(1.09)"/><use href="#tuft-mid" transform="translate(1260,52.5) rotate(-13) scale(1.10)"/><use href="#tuft-lit" transform="translate(1285.7,52.8) rotate(20) scale(1.09)"/><use href="#tuft-dark" transform="translate(1311.4,52.2) rotate(-12) scale(1.08)"/><use href="#tuft-mid" transform="translate(1337.1,50.7) rotate(11) scale(1.05)"/><use href="#tuft-lit" transform="translate(1362.9,48.3) rotate(-26) scale(1.01)"/><use href="#tuft-dark" transform="translate(1388.6,45.1) rotate(2) scale(0.96)"/><use href="#tuft-mid" transform="translate(1414.3,41) rotate(-20) scale(0.91)"/><use href="#tuft-lit" transform="translate(1440,36) rotate(10) scale(0.86)"/>
       </g>
-      <!-- Swaying red & gold baubles -->
+
+      <!-- Woven crimson velvet ribbon with thin gold trim weaving through the pine boughs -->
+      <path d="M0,32 C90,59.6 150,44.5 180,58.5 C210,66.5 270,34.6 360,22 C450,51.5 510,38 540,52 C570,60 630,29.5 720,18 C810,49.5 870,38 900,52 C930,60 990,31.5 1080,22 C1170,54.6 1230,44.5 1260,58.5 C1290,66.5 1350,39.6 1440,32" fill="none" stroke="#C91F30" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M0,32 C90,59.6 150,44.5 180,58.5 C210,66.5 270,34.6 360,22 C450,51.5 510,38 540,52 C570,60 630,29.5 720,18 C810,49.5 870,38 900,52 C930,60 990,31.5 1080,22 C1170,54.6 1230,44.5 1260,58.5 C1290,66.5 1350,39.6 1440,32" fill="none" stroke="#FFC94D" stroke-width="1.3" stroke-dasharray="6 8" opacity="0.72"/>
+
+      <!-- Hanging wire -->
+      <path d="M0,38 Q180,76 360,30 Q540,70 720,26 Q900,70 1080,30 Q1260,76 1440,38" fill="none" stroke="#133322" stroke-width="1.8"/>
+
+      <!-- Holly berry clusters scattered organically along the boughs -->
+      <g>
+        <use href="#holly-cluster" transform="translate(129,51) rotate(-14)"/>
+        <use href="#holly-cluster" transform="translate(237,49) rotate(12)"/>
+        <use href="#holly-cluster" transform="translate(482,46) rotate(-16)"/>
+        <use href="#holly-cluster" transform="translate(596,43) rotate(14)"/>
+        <use href="#holly-cluster" transform="translate(845,44) rotate(-12)"/>
+        <use href="#holly-cluster" transform="translate(958,45) rotate(15)"/>
+        <use href="#holly-cluster" transform="translate(1204,49) rotate(-14)"/>
+        <use href="#holly-cluster" transform="translate(1316,51) rotate(13)"/>
+      </g>
+
+      <!-- Warm glowing Edison bulbs (switch on one by one during opening scene!) -->
+      <g class="garland-lights" id="garland-lights">
+        <g class="g-light gl-0" data-idx="0"><line x1="79.2" y1="52.6" x2="79.2" y2="56.6" stroke="#163526" stroke-width="1.6"/><rect x="75.7" y="54.6" width="7" height="5" rx="1.5" fill="#C99116"/><circle class="g-halo" cx="79.2" cy="61.6" r="18" fill="url(#bulbHalo)"/><ellipse class="g-bulb" cx="79.2" cy="61.6" rx="5" ry="6.4" fill="#FFE299"/><ellipse cx="77.6" cy="59.6" rx="1.4" ry="2.2" fill="#FFFFFF" opacity="0.88"/></g>
+        <g class="g-light gl-1" data-idx="1"><line x1="180" y1="56.5" x2="180" y2="65.5" stroke="#163526" stroke-width="1.6"/><rect x="176.5" y="63.5" width="7" height="5" rx="1.5" fill="#C99116"/><circle class="g-halo" cx="180" cy="70.5" r="18" fill="url(#bulbHalo)"/><ellipse class="g-bulb" cx="180" cy="70.5" rx="5" ry="6.4" fill="#FFC94D"/><ellipse cx="178.4" cy="68.5" rx="1.4" ry="2.2" fill="#FFFFFF" opacity="0.88"/></g>
+        <g class="g-light gl-2" data-idx="2"><line x1="280.8" y1="47.0" x2="280.8" y2="51.0" stroke="#163526" stroke-width="1.6"/><rect x="277.3" y="49.0" width="7" height="5" rx="1.5" fill="#C99116"/><circle class="g-halo" cx="280.8" cy="56" r="18" fill="url(#bulbHalo)"/><ellipse class="g-bulb" cx="280.8" cy="56" rx="5" ry="6.4" fill="#FFF4CF"/><ellipse cx="279.2" cy="54.0" rx="1.4" ry="2.2" fill="#FFFFFF" opacity="0.88"/></g>
+        <g class="g-light gl-0" data-idx="3"><line x1="439.2" y1="44.2" x2="439.2" y2="48.2" stroke="#163526" stroke-width="1.6"/><rect x="435.7" y="46.2" width="7" height="5" rx="1.5" fill="#C99116"/><circle class="g-halo" cx="439.2" cy="53.2" r="18" fill="url(#bulbHalo)"/><ellipse class="g-bulb" cx="439.2" cy="53.2" rx="5" ry="6.4" fill="#FFE299"/><ellipse cx="437.6" cy="51.2" rx="1.4" ry="2.2" fill="#FFFFFF" opacity="0.88"/></g>
+        <g class="g-light gl-1" data-idx="4"><line x1="540" y1="50.0" x2="540" y2="59.0" stroke="#163526" stroke-width="1.6"/><rect x="536.5" y="57.0" width="7" height="5" rx="1.5" fill="#C99116"/><circle class="g-halo" cx="540" cy="64" r="18" fill="url(#bulbHalo)"/><ellipse class="g-bulb" cx="540" cy="64" rx="5" ry="6.4" fill="#FFC94D"/><ellipse cx="538.4" cy="62.0" rx="1.4" ry="2.2" fill="#FFFFFF" opacity="0.88"/></g>
+        <g class="g-light gl-2" data-idx="5"><line x1="640.8" y1="42.0" x2="640.8" y2="46.0" stroke="#163526" stroke-width="1.6"/><rect x="637.3" y="44.0" width="7" height="5" rx="1.5" fill="#C99116"/><circle class="g-halo" cx="640.8" cy="51" r="18" fill="url(#bulbHalo)"/><ellipse class="g-bulb" cx="640.8" cy="51" rx="5" ry="6.4" fill="#FFF4CF"/><ellipse cx="639.2" cy="49.0" rx="1.4" ry="2.2" fill="#FFFFFF" opacity="0.88"/></g>
+        <g class="g-light gl-0" data-idx="6"><line x1="799.2" y1="42.0" x2="799.2" y2="46.0" stroke="#163526" stroke-width="1.6"/><rect x="795.7" y="44.0" width="7" height="5" rx="1.5" fill="#C99116"/><circle class="g-halo" cx="799.2" cy="51" r="18" fill="url(#bulbHalo)"/><ellipse class="g-bulb" cx="799.2" cy="51" rx="5" ry="6.4" fill="#FFE299"/><ellipse cx="797.6" cy="49.0" rx="1.4" ry="2.2" fill="#FFFFFF" opacity="0.88"/></g>
+        <g class="g-light gl-1" data-idx="7"><line x1="900" y1="50.0" x2="900" y2="59.0" stroke="#163526" stroke-width="1.6"/><rect x="896.5" y="57.0" width="7" height="5" rx="1.5" fill="#C99116"/><circle class="g-halo" cx="900" cy="64" r="18" fill="url(#bulbHalo)"/><ellipse class="g-bulb" cx="900" cy="64" rx="5" ry="6.4" fill="#FFC94D"/><ellipse cx="898.4" cy="62.0" rx="1.4" ry="2.2" fill="#FFFFFF" opacity="0.88"/></g>
+        <g class="g-light gl-2" data-idx="8"><line x1="1000.8" y1="44.2" x2="1000.8" y2="48.2" stroke="#163526" stroke-width="1.6"/><rect x="997.3" y="46.2" width="7" height="5" rx="1.5" fill="#C99116"/><circle class="g-halo" cx="1000.8" cy="53.2" r="18" fill="url(#bulbHalo)"/><ellipse class="g-bulb" cx="1000.8" cy="53.2" rx="5" ry="6.4" fill="#FFF4CF"/><ellipse cx="999.2" cy="51.2" rx="1.4" ry="2.2" fill="#FFFFFF" opacity="0.88"/></g>
+        <g class="g-light gl-0" data-idx="9"><line x1="1159.2" y1="47.0" x2="1159.2" y2="51.0" stroke="#163526" stroke-width="1.6"/><rect x="1155.7" y="49.0" width="7" height="5" rx="1.5" fill="#C99116"/><circle class="g-halo" cx="1159.2" cy="56" r="18" fill="url(#bulbHalo)"/><ellipse class="g-bulb" cx="1159.2" cy="56" rx="5" ry="6.4" fill="#FFE299"/><ellipse cx="1157.6" cy="54.0" rx="1.4" ry="2.2" fill="#FFFFFF" opacity="0.88"/></g>
+        <g class="g-light gl-1" data-idx="10"><line x1="1260" y1="56.5" x2="1260" y2="65.5" stroke="#163526" stroke-width="1.6"/><rect x="1256.5" y="63.5" width="7" height="5" rx="1.5" fill="#C99116"/><circle class="g-halo" cx="1260" cy="70.5" r="18" fill="url(#bulbHalo)"/><ellipse class="g-bulb" cx="1260" cy="70.5" rx="5" ry="6.4" fill="#FFC94D"/><ellipse cx="1258.4" cy="68.5" rx="1.4" ry="2.2" fill="#FFFFFF" opacity="0.88"/></g>
+        <g class="g-light gl-2" data-idx="11"><line x1="1360.8" y1="52.6" x2="1360.8" y2="56.6" stroke="#163526" stroke-width="1.6"/><rect x="1357.3" y="54.6" width="7" height="5" rx="1.5" fill="#C99116"/><circle class="g-halo" cx="1360.8" cy="61.6" r="18" fill="url(#bulbHalo)"/><ellipse class="g-bulb" cx="1360.8" cy="61.6" rx="5" ry="6.4" fill="#FFF4CF"/><ellipse cx="1359.2" cy="59.6" rx="1.4" ry="2.2" fill="#FFFFFF" opacity="0.88"/></g>
+      </g>
+
+      <!-- Plush crimson velvet bows at the swag peaks -->
+      <use href="#garland-bow" transform="translate(360,26)"/>
+      <use href="#garland-bow" transform="translate(720,22) scale(1.08)"/>
+      <use href="#garland-bow" transform="translate(1080,26)"/>
+
+      <!-- Swaying glossy ornaments hanging below boughs -->
       <g class="bauble b-1">
-        <line x1="150" y1="30" x2="150" y2="54" stroke="#FFC94D" stroke-width="2"></line>
-        <rect x="145" y="51" width="10" height="5" rx="2" fill="#FFC94D"></rect>
-        <circle cx="150" cy="69" r="14" fill="#D62839"></circle>
-        <circle cx="145" cy="64" r="4" fill="#FFFFFF" opacity="0.5"></circle>
+        <line x1="180" y1="54" x2="180" y2="79" stroke="#D49A1A" stroke-width="1.8"/>
+        <rect x="175" y="77" width="10" height="5" rx="2" fill="#FFC94D"/>
+        <circle cx="180" cy="94" r="13.5" fill="#D62839"/>
+        <path d="M170,96 C174,102 186,102 190,96" fill="none" stroke="#961926" stroke-width="2.6" opacity="0.45"/>
+        <ellipse cx="174.5" cy="88.5" rx="4.2" ry="3" transform="rotate(-32 174.5 88.5)" fill="#FFFFFF" opacity="0.58"/>
       </g>
       <g class="bauble b-2">
-        <line x1="450" y1="30" x2="450" y2="52" stroke="#FFC94D" stroke-width="2"></line>
-        <rect x="445" y="49" width="10" height="5" rx="2" fill="#FFFFFF"></rect>
-        <circle cx="450" cy="66" r="13" fill="#FFC94D"></circle>
-        <circle cx="445" cy="61" r="4" fill="#FFFFFF" opacity="0.65"></circle>
+        <line x1="540" y1="48" x2="540" y2="72" stroke="#D49A1A" stroke-width="1.8"/>
+        <rect x="535" y="70" width="10" height="5" rx="2" fill="#FFFFFF"/>
+        <circle cx="540" cy="87" r="12.5" fill="#FFC94D"/>
+        <ellipse cx="535" cy="82" rx="3.8" ry="2.6" transform="rotate(-30 535 82)" fill="#FFFFFF" opacity="0.72"/>
       </g>
       <g class="bauble b-3">
-        <line x1="750" y1="30" x2="750" y2="52" stroke="#FFC94D" stroke-width="2"></line>
-        <rect x="745" y="49" width="10" height="5" rx="2" fill="#FFC94D"></rect>
-        <circle cx="750" cy="66" r="13" fill="#D62839"></circle>
-        <circle cx="745" cy="61" r="4" fill="#FFFFFF" opacity="0.5"></circle>
+        <line x1="900" y1="48" x2="900" y2="72" stroke="#D49A1A" stroke-width="1.8"/>
+        <rect x="895" y="70" width="10" height="5" rx="2" fill="#FFC94D"/>
+        <circle cx="900" cy="87" r="12.5" fill="#2E9E5B"/>
+        <ellipse cx="895" cy="82" rx="3.8" ry="2.6" transform="rotate(-30 895 82)" fill="#FFFFFF" opacity="0.55"/>
       </g>
       <g class="bauble b-4">
-        <line x1="1050" y1="30" x2="1050" y2="54" stroke="#FFC94D" stroke-width="2"></line>
-        <rect x="1045" y="51" width="10" height="5" rx="2" fill="#FFFFFF"></rect>
-        <circle cx="1050" cy="69" r="14" fill="#FFC94D"></circle>
-        <circle cx="1045" cy="64" r="4" fill="#FFFFFF" opacity="0.65"></circle>
+        <line x1="1260" y1="54" x2="1260" y2="79" stroke="#D49A1A" stroke-width="1.8"/>
+        <rect x="1255" y="77" width="10" height="5" rx="2" fill="#FFFFFF"/>
+        <circle cx="1260" cy="94" r="13.5" fill="#D62839"/>
+        <ellipse cx="1254.5" cy="88.5" rx="4.2" ry="3" transform="rotate(-32 1254.5 88.5)" fill="#FFFFFF" opacity="0.58"/>
       </g>
     </svg>
   </div>
 
-  <!-- Corner / Side Candy Canes (matched symmetrical clipped peppermint stripes!) -->
-  <svg class="candy-cane cane-left" viewBox="0 0 80 180" aria-hidden="true">
-    <defs>
-      <clipPath id="caneClipL">
-        <path d="M52 170 L52 46 A20 20 0 0 0 12 46" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"></path>
-      </clipPath>
-    </defs>
-    <path d="M52 170 L52 46 A20 20 0 0 0 12 46" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"></path>
-    <g clip-path="url(#caneClipL)">
-      <path d="M-8 16 L88 46 M-8 46 L88 76 M-8 76 L88 106 M-8 106 L88 136 M-8 136 L88 166 M-8 166 L88 196" stroke="#D62839" stroke-width="11"></path>
-    </g>
-  </svg>
-  <svg class="candy-cane cane-right" viewBox="0 0 80 180" aria-hidden="true">
-    <defs>
-      <clipPath id="caneClipR">
-        <path d="M28 170 L28 46 A20 20 0 0 1 68 46" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"></path>
-      </clipPath>
-    </defs>
-    <path d="M28 170 L28 46 A20 20 0 0 1 68 46" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"></path>
-    <g clip-path="url(#caneClipR)">
-      <path d="M-8 46 L88 16 M-8 76 L88 46 M-8 106 L88 76 M-8 136 L88 106 M-8 166 L88 136 M-8 196 L88 166" stroke="#D62839" stroke-width="11"></path>
-    </g>
-  </svg>
+  <!-- Single Shared High-DPI FX Canvas (snow depths, shooting stars, sleigh sparkle trail, snow puff, lid leaks, 3D burst, fireworks — max 120 pooled particles!) -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
 
-  <!-- Snowfall layers (smaller behind, bigger soft flakes in front) -->
-  <div class="snow-scene" id="snow-scene" aria-hidden="true">
-    <div class="snow-layer snow-far" id="snow-far"></div>
-    <div class="snow-layer snow-mid" id="snow-mid"></div>
-    <div class="snow-layer snow-near" id="snow-near"></div>
+  <!-- Subtle dim overlay for Tap 2 half-second dramatic pause -->
+  <div class="cinematic-dim" id="cinematic-dim" aria-hidden="true"></div>
+
+  <!-- Tap 2 Burst Reveal Banner ("Merry Christmas" + Name with single sparkle sweep) -->
+  <div class="reveal-banner" id="reveal-banner" aria-hidden="true" hidden>
+    <p class="rb-merry">Merry Christmas</p>
+    <div class="rb-name-wrap">
+      <p class="rb-name" id="rb-name"></p>
+      <span class="rb-glint" aria-hidden="true"></span>
+    </div>
   </div>
 
-  <!-- Snowy Hills, Decorated Trees, Cosy Cottage & Waving Santa at bottom edge -->
-  <div class="hills-wrap" id="hills-wrap" aria-hidden="true">
-    <svg class="hills-svg" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice">
-      <!-- Back snowy hill -->
-      <path d="M-20 122 Q240 42 560 112 Q890 36 1220 116 L1220 190 L-20 190 Z" fill="#DDECE6"></path>
-      <!-- Decorated trees on left -->
-      <g transform="translate(88, 62)">
-        <rect x="-5" y="42" width="10" height="14" rx="2" fill="#8A3E24"></rect>
-        <polygon points="0,0 -24,32 24,32" fill="#2E9E5B"></polygon>
-        <polygon points="0,18 -29,46 29,46" fill="#228249"></polygon>
-        <circle cx="-8" cy="24" r="3.5" fill="#D62839"></circle>
-        <circle cx="9" cy="36" r="3.5" fill="#FFC94D"></circle>
-        <circle cx="-11" cy="39" r="3" fill="#FFFFFF"></circle>
-        <circle cx="0" cy="-2" r="4.5" fill="#FFC94D"></circle>
-      </g>
-      <g transform="translate(152, 82) scale(0.75)">
-        <rect x="-5" y="42" width="10" height="14" rx="2" fill="#8A3E24"></rect>
-        <polygon points="0,0 -24,32 24,32" fill="#2E9E5B"></polygon>
-        <polygon points="0,18 -29,46 29,46" fill="#228249"></polygon>
-        <circle cx="6" cy="26" r="3.5" fill="#D62839"></circle>
-        <circle cx="-8" cy="38" r="3.5" fill="#FFC94D"></circle>
-      </g>
-      <!-- Decorated tree right of cottage -->
-      <g transform="translate(1110, 62)">
-        <rect x="-5" y="42" width="10" height="14" rx="2" fill="#8A3E24"></rect>
-        <polygon points="0,0 -24,32 24,32" fill="#2E9E5B"></polygon>
-        <polygon points="0,18 -29,46 29,46" fill="#228249"></polygon>
-        <circle cx="-8" cy="26" r="3.5" fill="#FFC94D"></circle>
-        <circle cx="10" cy="37" r="3.5" fill="#D62839"></circle>
-        <circle cx="0" cy="-2" r="4.5" fill="#FFC94D"></circle>
-      </g>
-      <!-- Cosy Cottage with glowing gold windows -->
-      <g transform="translate(968, 66)">
-        <rect x="44" y="-6" width="14" height="24" rx="2" fill="#B51F2E"></rect>
-        <rect x="42" y="-10" width="18" height="6" rx="3" fill="#FFFFFF"></rect>
-        <rect x="0" y="18" width="70" height="44" rx="5" fill="#F9F4E8"></rect>
-        <polygon points="-8,22 35,-12 78,22" fill="#D62839"></polygon>
-        <path d="M-10 22 Q35 -14 80 22" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"></path>
-        <!-- Door -->
-        <rect x="28" y="34" width="14" height="28" rx="4" fill="#2E9E5B"></rect>
-        <circle cx="38" cy="48" r="1.8" fill="#FFC94D"></circle>
-        <!-- Lit golden windows -->
-        <rect x="7" y="29" width="15" height="14" rx="3" fill="#FFC94D"></rect>
-        <rect x="48" y="29" width="15" height="14" rx="3" fill="#FFC94D"></rect>
-        <path d="M14.5 29 V43 M7 36 H22 M55.5 29 V43 M48 36 H63" stroke="#D62839" stroke-width="1.6"></path>
-      </g>
-      <!-- Friendly waving Santa on the hills -->
-      <g class="hill-santa" id="hill-santa" transform="translate(222, 82)">
-        <!-- Body -->
-        <ellipse cx="0" cy="30" rx="16" ry="18" fill="#D62839"></ellipse>
-        <rect x="-15" y="28" width="30" height="6" rx="3" fill="#0F2A20"></rect>
-        <rect x="-4" y="27" width="8" height="8" rx="2" fill="#FFC94D"></rect>
-        <!-- Waving arm -->
-        <g class="santa-wave-arm">
-          <path d="M11 20 Q24 10 26 2" fill="none" stroke="#D62839" stroke-width="9" stroke-linecap="round"></path>
-          <circle cx="26" cy="1" r="5" fill="#FFFFFF"></circle>
-        </g>
-        <!-- Left arm -->
-        <path d="M-11 22 Q-20 30 -18 36" fill="none" stroke="#D62839" stroke-width="8" stroke-linecap="round"></path>
-        <circle cx="-18" cy="37" r="4.5" fill="#FFFFFF"></circle>
-        <!-- Head, beard & hat -->
-        <circle cx="0" cy="6" r="12" fill="#FFE0C2"></circle>
-        <circle cx="-5" cy="8" r="2.6" fill="#EF5B68" opacity="0.5"></circle>
-        <circle cx="5" cy="8" r="2.6" fill="#EF5B68" opacity="0.5"></circle>
-        <path d="M-11 9 C-11 23 11 23 11 9 Z" fill="#FFFFFF"></path>
-        <circle cx="-4" cy="4" r="1.6" fill="#0F2A20"></circle>
-        <circle cx="4" cy="4" r="1.6" fill="#0F2A20"></circle>
-        <path d="M-12 -1 Q0 -20 13 -2 Z" fill="#D62839"></path>
-        <rect x="-13" y="-4" width="26" height="6" rx="3" fill="#FFFFFF"></rect>
-        <circle cx="15" cy="-4" r="4" fill="#FFFFFF"></circle>
-      </g>
-      <!-- Foreground soft white hill -->
-      <path d="M-20 144 Q320 92 640 138 Q960 88 1220 142 L1220 190 L-20 190 Z" fill="#FFFFFF"></path>
-    </svg>
-  </div>
-
-  <!-- 3D burst container (stars, baubles, mini candy canes) -->
-  <div class="confetti-stage" id="confetti-stage" aria-hidden="true"></div>
+  <!-- Skip hint shown strictly during the 3s opening scene -->
+  <button type="button" class="intro-skip-btn" id="intro-skip-btn" hidden aria-label="Skip opening animation">Tap to skip</button>
 
   <header class="top-bar">
     <span class="brand">Secret Santa</span>
@@ -235,16 +690,14 @@
   </header>
 
   <main class="shell" id="main-content">
-    <!-- Loading -->
+    <!-- Loading (subtle pill while sleigh circles sky so the screen is never blank!) -->
     <section class="view view-loading" id="view-loading" aria-live="polite" aria-busy="true">
-      <div class="pop-card loading-card">
-        <p class="eyebrow">Ho ho hold on!</p>
-        <h1 class="heading-xl heading-red">Finding your gift</h1>
-        <div class="loading-bar" aria-hidden="true"><span></span></div>
+      <div class="loading-pill" id="loading-pill">
+        <p class="loading-pill-text">Finding your gift<span class="loading-dots" aria-hidden="true">...</span></p>
       </div>
     </section>
 
-    <!-- Star of the Page: Large Glossy 3D Red Gift + Peeking Santa -->
+    <!-- Star of the Page: Large Glossy 3D Red Gift + Spotlight + Peeking Blinking Santa -->
     <section class="view view-gift" id="view-gift" hidden>
       <p class="gift-for" id="gift-for"></p>
 
@@ -255,24 +708,33 @@
         tabindex="0"
         aria-label="Tap to untie the ribbon"
       >
-        <!-- Original friendly Santa peeking playfully from behind the gift -->
+        <!-- Warm Spotlight & Slowly Turning Soft Light Rays -->
+        <div class="gift-spotlight" id="gift-spotlight" aria-hidden="true">
+          <span class="spot-rays"></span>
+          <span class="spot-glow"></span>
+        </div>
+
+        <!-- Original friendly Santa peeking playfully from behind gift (blinks & ducks from pointer!) -->
         <div class="peeking-santa" id="peeking-santa" aria-hidden="true">
           <svg viewBox="0 0 96 92" width="88" height="84">
-            <!-- Hat -->
             <path d="M20 34 Q48 -2 78 30 Z" fill="#D62839"></path>
             <rect x="16" y="29" width="64" height="12" rx="6" fill="#FFFFFF"></rect>
             <circle cx="80" cy="30" r="8" fill="#FFFFFF"></circle>
-            <!-- Face -->
             <circle cx="48" cy="54" r="24" fill="#FFE0C2"></circle>
             <circle cx="33" cy="58" r="5" fill="#EF5B68" opacity="0.55"></circle>
             <circle cx="63" cy="58" r="5" fill="#EF5B68" opacity="0.55"></circle>
-            <circle cx="39" cy="49" r="3" fill="#0F2A20"></circle>
-            <circle cx="57" cy="49" r="3" fill="#0F2A20"></circle>
-            <circle cx="40" cy="48" r="1" fill="#FFFFFF"></circle>
-            <circle cx="58" cy="48" r="1" fill="#FFFFFF"></circle>
-            <!-- Fluffy beard -->
+            <circle cx="39" cy="49" r="3.2" fill="#0F2A20"></circle>
+            <circle cx="57" cy="49" r="3.2" fill="#0F2A20"></circle>
+            <circle cx="40.2" cy="47.8" r="1.1" fill="#FFFFFF"></circle>
+            <circle cx="58.2" cy="47.8" r="1.1" fill="#FFFFFF"></circle>
+            <!-- Blinking eyelids -->
+            <rect class="santa-eyelid" x="34.5" y="45" width="9" height="8" rx="4" fill="#FFE0C2"></rect>
+            <rect class="santa-eyelid" x="52.5" y="45" width="9" height="8" rx="4" fill="#FFE0C2"></rect>
+            <!-- Fluffy beard & mustache -->
             <path d="M22 57 C20 84 76 84 74 57 C66 64 56 64 48 60 C40 64 30 64 22 57 Z" fill="#FFFFFF"></path>
-            <circle cx="48" cy="56" r="5" fill="#EF5B68"></circle>
+            <path d="M32 58 Q40 53 48 58 Q56 53 64 58" fill="none" stroke="#E8E4DC" stroke-width="2" stroke-linecap="round"></path>
+            <circle cx="48" cy="55.5" r="5" fill="#EF5B68"></circle>
+            <circle cx="46.5" cy="54" r="1.4" fill="#FFFFFF" opacity="0.55"></circle>
             <!-- Little hands resting on box rim -->
             <circle cx="24" cy="82" r="8" fill="#FFFFFF"></circle>
             <circle cx="72" cy="82" r="8" fill="#FFFFFF"></circle>
@@ -280,15 +742,16 @@
         </div>
 
         <div class="gift-scene" id="gift-scene">
-          <!-- Two separate ground shadows (small dark contact + wide soft) -->
+          <!-- Exact ground shadows directly beneath the tilted 3D cube -->
           <div class="gift-shadows" id="gift-shadows" aria-hidden="true">
+            <span class="shadow-floor-pool"></span>
             <span class="shadow-wide"></span>
             <span class="shadow-contact"></span>
           </div>
 
           <div class="gift-hop" id="gift-hop">
             <div class="gift-rig" id="gift-rig">
-              <!-- Box Base (glossy Christmas red + wide white-and-gold ribbon) -->
+              <!-- Box Base (bevelled glossy red paper + micro-foil pattern + satin ribbon) -->
               <div class="box-base" aria-hidden="true">
                 <div class="in-face in-floor"></div>
                 <div class="in-face in-back"></div>
@@ -296,10 +759,11 @@
                 <div class="in-face in-left"></div>
                 <div class="in-face in-right"></div>
 
-                <!-- Warm golden light rising from inside on Tap 2 -->
+                <!-- Column of golden light erupting on Tap 1 gap / Tap 2 blast -->
                 <div class="inner-light-glow">
                   <span class="light-beam beam-a"></span>
                   <span class="light-beam beam-b"></span>
+                  <span class="light-beam beam-core"></span>
                 </div>
 
                 <div class="face face-bottom">
@@ -311,20 +775,23 @@
                   <span class="rib rib-h rib-back"></span>
                 </div>
                 <div class="face face-right">
+                  <span class="face-sheen sheen-r"></span>
                   <span class="rib rib-v rib-right"></span>
                   <span class="rib rib-h rib-right"></span>
                 </div>
                 <div class="face face-left">
+                  <span class="face-sheen sheen-l"></span>
                   <span class="rib rib-v rib-left"></span>
                   <span class="rib rib-h rib-left"></span>
                 </div>
                 <div class="face face-front">
+                  <span class="face-sheen sheen-f"></span>
                   <span class="rib rib-v rib-front"></span>
                   <span class="rib rib-h rib-front"></span>
                 </div>
               </div>
 
-              <!-- Separate Thick Glossy Lid + Wide White/Gold Ribbon + Puffy 3D Bow -->
+              <!-- Thick Bevelled Glossy Lid + Satin Ribbon + Full 8-Loop Sculpted 3D Bow -->
               <div class="box-lid" aria-hidden="true">
                 <div class="lface lid-under"></div>
                 <div class="lface lid-back"><span class="lrib lrib-v rib-back"></span></div>
@@ -335,37 +802,66 @@
                   <span class="lrib-top lrib-top-v"></span>
                   <span class="lrib-top lrib-top-h"></span>
 
-                  <!-- Big puffy layered 3D bow solidly anchored into knot cushion -->
+                  <!-- Fuller sculptural 3D bow: 8 satin loops + curled swallowtails + plump knot -->
                   <div class="bow-3d">
                     <span class="bow-tail tail-l"></span>
                     <span class="bow-tail tail-r"></span>
 
+                    <!-- Outer wide ivory-and-gold loops -->
                     <div class="loop-arm loop-1">
-                      <svg viewBox="0 0 98 62" width="98" height="62">
-                        <path d="M2 52 C14 4, 88 2, 92 32 C95 56, 36 56, 2 52 Z" fill="#FFFFFF"></path>
-                        <path d="M12 46 C24 16, 74 14, 77 32 C79 44, 36 46, 12 46 Z" fill="#FFC94D" fill-opacity="0.72"></path>
+                      <svg viewBox="0 0 100 64" width="100" height="64">
+                        <path d="M2 54 C12 2, 92 2, 96 34 C98 58, 38 58, 2 54 Z" fill="#FFFDF8"></path>
+                        <path d="M12 48 C24 14, 78 12, 82 34 C84 46, 38 48, 12 48 Z" fill="#FFC94D" fill-opacity="0.72"></path>
+                        <path d="M20 44 C30 22, 68 20, 72 34 C72 42, 38 44, 20 44 Z" fill="#9E6E0B" fill-opacity="0.28"></path>
                       </svg>
                     </div>
                     <div class="loop-arm loop-2">
-                      <svg viewBox="0 0 98 62" width="98" height="62">
-                        <path d="M2 52 C14 4, 88 2, 92 32 C95 56, 36 56, 2 52 Z" fill="#F2F0EA"></path>
-                        <path d="M12 46 C24 16, 74 14, 77 32 C79 44, 36 46, 12 46 Z" fill="#E6AE2E" fill-opacity="0.72"></path>
+                      <svg viewBox="0 0 100 64" width="100" height="64">
+                        <path d="M2 54 C12 2, 92 2, 96 34 C98 58, 38 58, 2 54 Z" fill="#F2EFE7"></path>
+                        <path d="M12 48 C24 14, 78 12, 82 34 C84 46, 38 48, 12 48 Z" fill="#E6AE2E" fill-opacity="0.76"></path>
+                        <path d="M20 44 C30 22, 68 20, 72 34 C72 42, 38 44, 20 44 Z" fill="#8C6009" fill-opacity="0.32"></path>
                       </svg>
                     </div>
-                    <div class="loop-arm loop-3">
-                      <svg viewBox="0 0 84 54" width="84" height="54">
-                        <path d="M2 46 C12 4, 74 2, 78 28 C80 48, 30 48, 2 46 Z" fill="#FFC94D"></path>
-                        <path d="M12 40 C22 14, 62 12, 64 28 C66 38, 32 40, 12 40 Z" fill="#D99E1E" fill-opacity="0.55"></path>
+                    <div class="loop-arm loop-5">
+                      <svg viewBox="0 0 92 60" width="92" height="60">
+                        <path d="M2 50 C12 4, 84 4, 88 32 C90 54, 34 54, 2 50 Z" fill="#FFFFFF"></path>
+                        <path d="M12 44 C22 16, 70 14, 74 32 C76 42, 34 44, 12 44 Z" fill="#FFD670" fill-opacity="0.7"></path>
                       </svg>
                     </div>
-                    <div class="loop-arm loop-4">
-                      <svg viewBox="0 0 84 54" width="84" height="54">
-                        <path d="M2 46 C12 4, 74 2, 78 28 C80 48, 30 48, 2 46 Z" fill="#FFD670"></path>
-                        <path d="M12 40 C22 14, 62 12, 64 28 C66 38, 32 40, 12 40 Z" fill="#D99E1E" fill-opacity="0.55"></path>
+                    <div class="loop-arm loop-6">
+                      <svg viewBox="0 0 92 60" width="92" height="60">
+                        <path d="M2 50 C12 4, 84 4, 88 32 C90 54, 34 54, 2 50 Z" fill="#EDE9E0"></path>
+                        <path d="M12 44 C22 16, 70 14, 74 32 C76 42, 34 44, 12 44 Z" fill="#E6AE2E" fill-opacity="0.75"></path>
                       </svg>
                     </div>
 
-                    <!-- Plump solid 3D knot cushion -->
+                    <!-- Inner warm-gold crown loops -->
+                    <div class="loop-arm loop-3">
+                      <svg viewBox="0 0 82 54" width="82" height="54">
+                        <path d="M2 46 C12 4, 72 2, 76 28 C78 48, 28 48, 2 46 Z" fill="#FFC94D"></path>
+                        <path d="M12 40 C22 14, 60 12, 62 28 C64 38, 30 40, 12 40 Z" fill="#C98A0C" fill-opacity="0.48"></path>
+                      </svg>
+                    </div>
+                    <div class="loop-arm loop-4">
+                      <svg viewBox="0 0 82 54" width="82" height="54">
+                        <path d="M2 46 C12 4, 72 2, 76 28 C78 48, 28 48, 2 46 Z" fill="#FFE08A"></path>
+                        <path d="M12 40 C22 14, 60 12, 62 28 C64 38, 30 40, 12 40 Z" fill="#C98A0C" fill-opacity="0.45"></path>
+                      </svg>
+                    </div>
+                    <div class="loop-arm loop-7">
+                      <svg viewBox="0 0 74 48" width="74" height="48">
+                        <path d="M2 42 C10 4, 66 2, 69 26 C71 44, 24 44, 2 42 Z" fill="#FFE8A6"></path>
+                        <path d="M12 36 C20 14, 54 12, 56 26 C58 34, 28 36, 12 36 Z" fill="#D49514" fill-opacity="0.38"></path>
+                      </svg>
+                    </div>
+                    <div class="loop-arm loop-8">
+                      <svg viewBox="0 0 74 48" width="74" height="48">
+                        <path d="M2 42 C10 4, 66 2, 69 26 C71 44, 24 44, 2 42 Z" fill="#FFD366"></path>
+                        <path d="M12 36 C20 14, 54 12, 56 26 C58 34, 28 36, 12 36 Z" fill="#D49514" fill-opacity="0.38"></path>
+                      </svg>
+                    </div>
+
+                    <!-- Plump solid rounded satin knot cushion -->
                     <div class="knot-3d">
                       <span class="kface kf-top"></span>
                       <span class="kface kf-bottom"></span>
@@ -380,77 +876,131 @@
             </div>
           </div>
         </div>
-
-        <!-- Joyful Pop-Up Greeting Card rising from box on Tap 2 -->
-        <div class="rising-card-stage" aria-hidden="true">
-          <div class="rising-card" id="rising-card">
-            <div class="rc-face rc-back">
-              <span class="rc-star"></span>
-            </div>
-            <div class="rc-face rc-front">
-              <p class="rc-merry">Merry Christmas!</p>
-              <p class="rc-name" id="rc-name"></p>
-            </div>
-          </div>
-        </div>
       </div>
 
       <p class="tap-hint" id="tap-hint">Tap to untie</p>
     </section>
 
-    <!-- Opened Page: Bright White Pop-Up Cards with Dark Green Text -->
+    <!-- Opened Page: Pop-Up Greeting Card with 3D Tree, Envelope Clue, Guess, Locked Padlock -->
     <section class="view view-revealed" id="view-revealed" hidden>
-      <!-- Greeting & Wish Card -->
-      <article class="pop-card greeting-card reveal-item">
+      <!-- Greeting & Wish Card (unfolds like a pop-up card with a small 3D tree scene!) -->
+      <article class="pop-card greeting-card popup-fold-card reveal-item" id="greeting-card">
+        <div class="popup-tree-stage" aria-hidden="true">
+          <div class="popup-terrace"></div>
+          <div class="popup-tree-3d">
+            <svg viewBox="0 0 180 106" width="176" height="104">
+              <!-- Ground contact shadow -->
+              <ellipse cx="90" cy="96" rx="58" ry="8" fill="#1E543A" opacity="0.16"/>
+              <!-- Tiny wrapped red & gold gifts under tree -->
+              <g transform="translate(46,72)">
+                <rect x="0" y="6" width="22" height="18" rx="2.5" fill="#D62839"/>
+                <rect x="8.5" y="6" width="5" height="18" fill="#FFC94D"/>
+                <rect x="-2" y="2" width="26" height="6" rx="1.5" fill="#EA3E4E"/>
+                <ellipse cx="7" cy="1" rx="4" ry="2.6" fill="#FFC94D"/>
+                <ellipse cx="15" cy="1" rx="4" ry="2.6" fill="#FFE08A"/>
+              </g>
+              <g transform="translate(116,76)">
+                <rect x="0" y="4" width="18" height="16" rx="2" fill="#2E9E5B"/>
+                <rect x="7" y="4" width="4" height="16" fill="#FFFFFF"/>
+                <rect x="-1.5" y="1" width="21" height="5" rx="1.5" fill="#3AB56B"/>
+                <circle cx="9" cy="0" r="2.6" fill="#D62839"/>
+              </g>
+              <!-- Layered 3D paper-craft pine tree with snow-scalloped tiers -->
+              <rect x="84" y="76" width="12" height="18" rx="2" fill="#7D3E24"/>
+              <!-- Back shadow wing -->
+              <polygon points="90,26 50,78 130,78" fill="#114C2C"/>
+              <!-- Bottom tier -->
+              <polygon points="90,34 54,76 126,76" fill="#1E7B46"/>
+              <path d="M58,72 C70,78 80,71 90,76 C100,71 110,78 122,72 L126,76 C112,81 68,81 54,76 Z" fill="#FFFFFF"/>
+              <!-- Mid tier -->
+              <polygon points="90,20 62,56 118,56" fill="#289456"/>
+              <path d="M66,52 C76,57 83,51 90,55 C97,51 104,57 114,52 L118,56 C106,60 74,60 62,56 Z" fill="#FFFFFF"/>
+              <!-- Top tier -->
+              <polygon points="90,9 70,38 110,38" fill="#34B269"/>
+              <path d="M74,34 C80,38 86,33 90,37 C94,33 100,38 106,34 L110,38 C100,41 80,41 70,38 Z" fill="#FFFFFF"/>
+              <!-- Ornaments & golden star topper -->
+              <circle cx="76" cy="48" r="3.4" fill="#D62839"/>
+              <circle cx="102" cy="52" r="3.4" fill="#FFC94D"/>
+              <circle cx="72" cy="68" r="3.8" fill="#FFC94D"/>
+              <circle cx="108" cy="68" r="3.6" fill="#D62839"/>
+              <circle cx="88" cy="62" r="3" fill="#FFFFFF"/>
+              <circle cx="96" cy="30" r="2.8" fill="#D62839"/>
+              <circle cx="83" cy="31" r="2.4" fill="#FFE08A"/>
+              <circle cx="90" cy="8" r="10" fill="#FFE08A" opacity="0.45"/>
+              <path d="M90,-1 L92.6,5.2 L99.4,5.8 L94.2,10.2 L95.8,16.8 L90,13.2 L84.2,16.8 L85.8,10.2 L80.6,5.8 L87.4,5.2 Z" fill="#FFC94D"/>
+            </svg>
+          </div>
+        </div>
         <p class="merry-banner">Merry Christmas</p>
         <h1 class="person-name" id="greeting-title" tabindex="-1"></h1>
         <p class="wish-text" id="wish-text"></p>
       </article>
 
-      <!-- Red Envelope Clue Card with Gold Seal -->
-      <section class="pop-card reveal-item" aria-labelledby="clue-heading">
+      <!-- Red Envelope Clue Card (envelope drops in, gold seal cracks, flap opens in 3D, clue slides FULLY OUT & IN FRONT!) -->
+      <section class="pop-card clue-card reveal-item" aria-labelledby="clue-heading">
         <h2 class="section-heading" id="clue-heading">Your clue</h2>
 
         <div id="clue-ready-wrap" hidden>
-          <div class="envelope-stage">
-            <button
-              type="button"
-              class="red-envelope"
-              id="envelope-btn"
-              aria-expanded="false"
-              aria-label="Tap to open your red clue envelope"
-            >
-              <span class="env-back" aria-hidden="true"></span>
-              <span class="env-card" id="env-card">
-                <span class="clue-text" id="clue-text"></span>
-              </span>
-              <span class="env-pocket" aria-hidden="true"></span>
-              <span class="env-flap" id="env-flap" aria-hidden="true"></span>
-              <span class="env-seal" id="env-seal" aria-hidden="true">
-                <svg viewBox="0 0 40 40" width="38" height="38">
-                  <circle cx="20" cy="20" r="18" fill="#FFC94D"></circle>
-                  <circle cx="20" cy="20" r="13" fill="none" stroke="#D99E1E" stroke-width="1.6"></circle>
-                  <path d="M20 11 L22.5 17 L29 18 L24 22.5 L25.5 29 L20 25.5 L14.5 29 L16 22.5 L11 18 L17.5 17 Z" fill="#FFFFFF"></path>
-                </svg>
-              </span>
-              <span class="env-cta" id="env-cta">Tap to open envelope</span>
-            </button>
-          </div>
-          <!-- Accessible revealed clue copy shown smoothly after flap opens so long clues never clip -->
-          <div class="revealed-clue-sheet" id="revealed-clue-sheet" hidden>
-            <p class="clue-sheet-text" id="clue-sheet-text"></p>
+          <div class="envelope-stage" id="envelope-stage">
+            <div class="envelope-shell" id="envelope-shell">
+              <!-- The letter slides fully UP out of the pocket and moves cleanly IN FRONT (zero truncation!) -->
+              <div class="env-letter" id="env-letter" aria-hidden="true">
+                <div class="env-letter-trim">
+                  <span class="letter-holly" aria-hidden="true"></span>
+                  <p class="clue-text" id="clue-text"></p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="red-envelope"
+                id="envelope-btn"
+                aria-expanded="false"
+                aria-label="Tap to open your red clue envelope"
+              >
+                <span class="env-back" aria-hidden="true"></span>
+                <span class="env-liner" aria-hidden="true"></span>
+                <span class="env-pocket" aria-hidden="true"></span>
+                <span class="env-flap" id="env-flap" aria-hidden="true"></span>
+                <!-- Cracked two-half gold wax seal -->
+                <span class="env-seal" id="env-seal" aria-hidden="true">
+                  <svg class="seal-half seal-half-l" viewBox="0 0 44 44" width="44" height="44">
+                    <defs>
+                      <clipPath id="sealClipL"><polygon points="0,0 23,0 19,14 25,24 18,34 22,44 0,44"/></clipPath>
+                    </defs>
+                    <g clip-path="url(#sealClipL)">
+                      <circle cx="22" cy="22" r="19" fill="#FFC94D"/>
+                      <circle cx="22" cy="22" r="14" fill="none" stroke="#C98A0C" stroke-width="1.8"/>
+                      <path d="M22 12 L24.8 18.4 L31.6 19.2 L26.5 23.8 L28 30.6 L22 27 L16 30.6 L17.5 23.8 L12.4 19.2 L19.2 18.4 Z" fill="#FFFFFF"/>
+                    </g>
+                  </svg>
+                  <svg class="seal-half seal-half-r" viewBox="0 0 44 44" width="44" height="44">
+                    <defs>
+                      <clipPath id="sealClipR"><polygon points="23,0 44,0 44,44 22,44 18,34 25,24 19,14"/></clipPath>
+                    </defs>
+                    <g clip-path="url(#sealClipR)">
+                      <circle cx="22" cy="22" r="19" fill="#F5B82E"/>
+                      <circle cx="22" cy="22" r="14" fill="none" stroke="#B87A08" stroke-width="1.8"/>
+                      <path d="M22 12 L24.8 18.4 L31.6 19.2 L26.5 23.8 L28 30.6 L22 27 L16 30.6 L17.5 23.8 L12.4 19.2 L19.2 18.4 Z" fill="#FFF8E6"/>
+                    </g>
+                  </svg>
+                </span>
+                <span class="env-cta" id="env-cta">Tap to open envelope</span>
+              </button>
+            </div>
           </div>
         </div>
 
         <div class="pending-box" id="clue-pending" hidden>
-          <p class="card-muted">Your clue is still being wrapped, check back soon!</p>
+          <p class="pending-title">Your Santa hasn't left a clue yet.</p>
+          <p class="card-muted">Giving a gift too? Please add your clue in the Microsoft Form.</p>
           <button type="button" class="btn btn-green" id="check-clue-btn">Check again</button>
         </div>
       </section>
 
-      <!-- Guess Card (bright white with red heading & raised red button) -->
+      <!-- Guess Card (bright white, tactile options, Santa hat on selected choice!) -->
       <section class="pop-card reveal-item" id="guess-card" hidden aria-labelledby="guess-heading">
-        <h2 class="section-heading" id="guess-heading">Who is your Secret Santa?</h2>
+        <h2 class="section-heading" id="guess-heading">Guess the Secret Santa</h2>
         <p class="card-muted helper">You can only answer once.</p>
 
         <div class="search-wrap">
@@ -480,21 +1030,39 @@
         <button type="button" class="btn btn-red btn-block" id="lock-answer-btn">Lock my answer</button>
       </section>
 
-      <!-- Locked Celebration Card (Gold Seal Stamp + Waving Santa!) -->
+      <!-- Locked Celebration Card (Snapping 3D Gold Padlock + Waving Santa + Fireworks!) -->
       <section class="pop-card locked-card reveal-item" id="locked-card" hidden aria-live="polite">
         <div class="locked-inner" id="locked-message" tabindex="-1">
           <div class="locked-celebrate-row" aria-hidden="true">
-            <div class="gold-seal-3d" id="gold-seal-3d">
-              <span class="gs-disc gs-back"></span>
-              <span class="gs-disc gs-front">
-                <svg viewBox="0 0 64 64" width="66" height="66">
-                  <circle cx="32" cy="32" r="26" fill="none" stroke="#D99E1E" stroke-width="2"></circle>
-                  <path d="M32 14 L37 26 L50 27 L40 36 L43 49 L32 42 L21 49 L24 36 L14 27 L27 26 Z" fill="#FFFFFF"></path>
-                </svg>
-              </span>
+            <div class="gold-padlock-3d" id="gold-padlock">
+              <svg class="padlock-svg" viewBox="0 0 80 92" width="72" height="82">
+                <defs>
+                  <linearGradient id="lockGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FFF0AE"/>
+                    <stop offset="48%" stop-color="#FFC94D"/>
+                    <stop offset="100%" stop-color="#C98A0C"/>
+                  </linearGradient>
+                  <linearGradient id="shackleGold" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#D49A1A"/>
+                    <stop offset="40%" stop-color="#FFF3C2"/>
+                    <stop offset="100%" stop-color="#B07A0A"/>
+                  </linearGradient>
+                </defs>
+                <!-- Animated shackle snaps down shut on lock! -->
+                <path class="padlock-shackle" d="M22,44 L22,26 A18,18 0 0 1 58,26 L58,44" fill="none" stroke="url(#shackleGold)" stroke-width="9" stroke-linecap="round"/>
+                <!-- Solid bevelled padlock body -->
+                <rect x="11" y="38" width="58" height="46" rx="11" fill="#A67208" transform="translate(0,4)"/>
+                <rect x="11" y="38" width="58" height="46" rx="11" fill="url(#lockGold)"/>
+                <rect x="15" y="42" width="50" height="38" rx="8" fill="none" stroke="#FFF4C8" stroke-width="1.8" opacity="0.7"/>
+                <!-- Keyhole -->
+                <circle cx="40" cy="57" r="6.5" fill="#4B2F06"/>
+                <polygon points="36.5,58 43.5,58 45.5,72 34.5,72" fill="#4B2F06"/>
+                <!-- Specular gloss highlight -->
+                <path d="M18,48 L30,44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+              </svg>
+              <span class="padlock-spark" aria-hidden="true"></span>
             </div>
-            <!-- Mini waving Santa celebrating next to the seal -->
-            <svg class="mini-wave-santa" id="mini-wave-santa" viewBox="0 0 80 86" width="66" height="72">
+            <svg class="mini-wave-santa" id="mini-wave-santa" viewBox="0 0 80 86" width="64" height="70">
               <ellipse cx="40" cy="62" rx="20" ry="20" fill="#D62839"></ellipse>
               <rect x="21" y="59" width="38" height="7" rx="3" fill="#0F2A20"></rect>
               <rect x="35" y="58" width="10" height="9" rx="2" fill="#FFC94D"></rect>
@@ -513,13 +1081,13 @@
             </svg>
           </div>
 
-          <h2 class="section-heading">Your answer is locked!</h2>
+          <h2 class="section-heading">Your guess is locked!</h2>
           <p class="locked-name" id="locked-name"></p>
           <p class="card-muted">The truth will be revealed soon!</p>
         </div>
       </section>
 
-      <!-- Hidden Snow Globe Easter Egg at bottom (no text instructions) -->
+      <!-- Hidden Glassy Snow Globe Easter Egg at bottom (no text instructions!) -->
       <div class="globe-easter-wrap">
         <button
           type="button"
@@ -529,10 +1097,15 @@
         >
           <span class="mini-globe" aria-hidden="true">
             <span class="mini-globe-dome">
-              <span class="mini-tree"></span>
+              <span class="mini-village">
+                <span class="mv-tree"></span>
+                <span class="mv-house"></span>
+              </span>
               <span class="mini-snow-base"></span>
+              <span class="mini-glass-rim"></span>
               <span class="mini-glint"></span>
             </span>
+            <span class="mini-globe-collar"></span>
             <span class="mini-globe-pedestal"></span>
           </span>
         </button>
@@ -570,7 +1143,7 @@
     </div>
   </div>
 
-  <!-- Enlarged 3D Snow Globe Easter Egg Overlay -->
+  <!-- Enlarged Glassy Snow Globe Easter Egg Overlay with Tiny Village Inside (GPU CSS snow, zero extra canvas!) -->
   <div class="modal-backdrop globe-modal-backdrop" id="globe-modal" hidden>
     <div
       class="globe-modal-card pop-card"
@@ -581,19 +1154,71 @@
       <div class="big-globe-stage" id="big-globe-stage">
         <div class="big-globe" id="big-globe">
           <div class="big-globe-dome">
-            <canvas id="globe-snow-canvas" class="globe-snow-canvas" width="210" height="210"></canvas>
-            <div class="big-tree" aria-hidden="true">
-              <span class="bt-tier bt-1"></span>
-              <span class="bt-tier bt-2"></span>
-              <span class="bt-tier bt-3"></span>
-              <span class="bt-ornament o1"></span>
-              <span class="bt-ornament o2"></span>
-              <span class="bt-ornament o3"></span>
-              <span class="bt-trunk"></span>
-              <span class="bt-star"></span>
-            </div>
-            <div class="big-snow-bank" aria-hidden="true"></div>
+            <!-- GPU-composited swirling CSS snow flakes inside dome -->
+            <div class="globe-snow-field" id="globe-snow-field" aria-hidden="true"></div>
+            <!-- Tiny snowy village diorama inside the glass -->
+            <svg class="globe-village-svg" viewBox="0 0 212 212" aria-hidden="true">
+              <defs>
+                <radialGradient id="gvLamp" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFF2B8" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#FFC94D" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <!-- Soft moonlit sky stars inside globe -->
+              <circle cx="56" cy="54" r="2" fill="#FFF7D6" opacity="0.85"/>
+              <circle cx="148" cy="46" r="1.8" fill="#FFFFFF" opacity="0.75"/>
+              <circle cx="164" cy="78" r="2.2" fill="#FFE8A3" opacity="0.8"/>
+              <circle cx="96" cy="36" r="1.5" fill="#FFFFFF" opacity="0.65"/>
+              <circle cx="42" cy="88" r="1.4" fill="#FFF7D6" opacity="0.6"/>
+              <circle cx="128" cy="58" r="1.6" fill="#FFFFFF" opacity="0.6"/>
+              <!-- Back smooth snow hill inside globe -->
+              <path d="M-10,162 C50,132 140,130 222,162 L222,220 L-10,220 Z" fill="#DCEBE8"/>
+              <!-- Left snow-dusted pine tree -->
+              <g transform="translate(56, 98)">
+                <rect x="-4" y="42" width="8" height="14" rx="2" fill="#6D341C"/>
+                <polygon points="0,18 -20,46 20,46" fill="#186E3F"/>
+                <polygon points="0,6 -16,32 16,32" fill="#248F52"/>
+                <polygon points="0,-6 -11,16 11,16" fill="#32AE66"/>
+                <path d="M-8,14 Q0,18 8,14 L11,16 Q0,19 -11,16 Z" fill="#FFFFFF"/>
+                <path d="M-12,28 Q0,33 12,28 L16,32 Q0,35 -16,32 Z" fill="#FFFFFF"/>
+                <circle cx="-5" cy="24" r="2.3" fill="#D62839"/>
+                <circle cx="6" cy="38" r="2.5" fill="#FFC94D"/>
+                <circle cx="0" cy="-7" r="3.4" fill="#FFC94D"/>
+              </g>
+              <!-- Center cozy cottage inside globe -->
+              <g transform="translate(76, 102)">
+                <rect x="44" y="-6" width="11" height="20" rx="1.5" fill="#9E1B28"/>
+                <rect x="42" y="-10" width="15" height="5" rx="2" fill="#FFFFFF"/>
+                <rect x="0" y="18" width="60" height="38" rx="4" fill="#FBF4E6"/>
+                <polygon points="-8,22 30,-10 68,22" fill="#D62839"/>
+                <path d="M-9,22 C10,10 20,-6 30,-12 C40,-6 50,10 69,22" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+                <rect x="24" y="34" width="12" height="22" rx="3" fill="#1E7B46"/>
+                <circle cx="33" cy="46" r="1.4" fill="#FFC94D"/>
+                <rect x="7" y="28" width="13" height="12" rx="2" fill="#FFE08A"/>
+                <rect x="40" y="28" width="13" height="12" rx="2" fill="#FFE08A"/>
+                <path d="M13.5,28 V40 M7,34 H20 M46.5,28 V40 M40,34 H53" stroke="#9E1B28" stroke-width="1.3"/>
+              </g>
+              <!-- Glowing miniature lamppost -->
+              <g transform="translate(152, 114)">
+                <circle cx="0" cy="4" r="20" fill="url(#gvLamp)"/>
+                <rect x="-2" y="8" width="4" height="36" fill="#17382F"/>
+                <rect x="-4.5" y="1" width="9" height="8" rx="2" fill="#FFF3C2"/>
+                <path d="M-6,1 L0,-5 L6,1 Z" fill="#17382F"/>
+              </g>
+              <!-- Right tiny spruce -->
+              <g transform="translate(168, 112) scale(0.76)">
+                <rect x="-4" y="42" width="8" height="14" rx="2" fill="#6D341C"/>
+                <polygon points="0,12 -20,46 20,46" fill="#1F804A"/>
+                <polygon points="0,-6 -14,26 14,26" fill="#32AE66"/>
+                <path d="M-10,22 Q0,27 10,22 L14,26 Q0,29 -14,26 Z" fill="#FFFFFF"/>
+                <circle cx="0" cy="-7" r="3" fill="#FFC94D"/>
+              </g>
+              <!-- Front sculpted white snow bank -->
+              <path d="M-10,174 C44,148 158,150 222,174 L222,220 L-10,220 Z" fill="#FFFFFF"/>
+            </svg>
+            <div class="big-glass-inner-rim" aria-hidden="true"></div>
             <div class="big-glass-arc" aria-hidden="true"></div>
+            <div class="big-glass-arc-small" aria-hidden="true"></div>
           </div>
           <div class="big-globe-base" aria-hidden="true">
             <span class="big-base-cap"></span>
@@ -608,8 +1233,8 @@
     </div>
   </div>
 
-  <script src="config.js?v=5"></script>
-  <script src="audio.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="config.js?v=8"></script>
+  <script src="audio.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
