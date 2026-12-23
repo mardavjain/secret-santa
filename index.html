@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0F2A20">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F2A20'/%3E%3Crect x='14' y='22' width='36' height='28' rx='4' fill='%23D62839'/%3E%3Crect x='28' y='22' width='8' height='28' fill='%23FFFFFF'/%3E%3Crect x='30' y='22' width='4' height='28' fill='%23FFC94D'/%3E%3Crect x='10' y='16' width='44' height='10' rx='3' fill='%23E63E4E'/%3E%3C/svg%3E">
+  <title>Secret Santa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="experience.css?v=5">
+</head>
+<body class="page" data-state="gift">
+  <!-- Sleigh Santa crossing the sky every ~20 seconds (non-interactive) -->
+  <div class="sleigh-track" aria-hidden="true">
+    <svg class="sleigh-svg" viewBox="0 0 180 68" width="144" height="54">
+      <!-- Tiny sparkle trail -->
+      <circle cx="14" cy="40" r="2.2" fill="#FFC94D" opacity="0.7"></circle>
+      <circle cx="28" cy="46" r="1.6" fill="#FFFFFF" opacity="0.75"></circle>
+      <circle cx="42" cy="36" r="1.8" fill="#FFC94D" opacity="0.6"></circle>
+      <!-- Sleigh runners -->
+      <path d="M56 54 Q100 58 134 50 Q142 48 143 40" fill="none" stroke="#FFC94D" stroke-width="3.5" stroke-linecap="round"></path>
+      <path d="M72 46 L72 54 M112 46 L112 52" stroke="#FFC94D" stroke-width="3" stroke-linecap="round"></path>
+      <!-- Rounded red sleigh body -->
+      <path d="M54 36 C54 28 66 26 74 32 L114 34 C122 34 128 28 132 34 C135 40 128 48 118 48 L66 48 C58 48 54 42 54 36 Z" fill="#D62839"></path>
+      <path d="M62 38 L120 38" stroke="#FFC94D" stroke-width="2.5" stroke-linecap="round"></path>
+      <!-- Friendly original Santa inside sleigh -->
+      <circle cx="94" cy="24" r="9" fill="#FFE0C2"></circle>
+      <path d="M85 26 C85 36 103 36 103 26 Z" fill="#FFFFFF"></path>
+      <path d="M84 20 Q94 6 105 19 Z" fill="#D62839"></path>
+      <rect x="83" y="18" width="22" height="5" rx="2.5" fill="#FFFFFF"></rect>
+      <circle cx="106" cy="18" r="3.5" fill="#FFFFFF"></circle>
+      <circle cx="97" cy="23" r="1.3" fill="#0F2A20"></circle>
+      <!-- Gift sack behind Santa -->
+      <circle cx="72" cy="31" r="10" fill="#2E9E5B"></circle>
+      <path d="M68 23 Q72 19 76 23" fill="#FFC94D"></path>
+      <!-- Golden guiding star ahead -->
+      <path d="M162 24 L165 31 L172 32 L166 37 L168 44 L162 40 L156 44 L158 37 L152 32 L159 31 Z" fill="#FFC94D"></path>
+      <line x1="128" y1="36" x2="154" y2="34" stroke="#FFC94D" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.65"></line>
+    </svg>
+  </div>
+
+  <!-- Demo toolbar (hidden unless ?demo=1 is active) -->
+  <div class="demo-bar" id="demo-bar" hidden>
+    <p class="demo-badge">Demo · fake data</p>
+    <div class="demo-controls" role="group" aria-label="Demo states">
+      <button type="button" class="demo-pill" data-demo-state="ready">Gift ready</button>
+      <button type="button" class="demo-pill" data-demo-state="pending">Clue pending</button>
+      <button type="button" class="demo-pill" data-demo-state="locked">Already locked</button>
+      <button type="button" class="demo-pill" data-demo-state="invalid">Invalid link</button>
+      <button type="button" class="demo-pill" data-demo-state="error">Error</button>
+    </div>
+  </div>
+
+  <!-- Top Pine Garland with swaying red & gold baubles and alternating lights -->
+  <div class="garland-wrap" aria-hidden="true">
+    <svg class="garland-svg" viewBox="0 0 1200 112" preserveAspectRatio="xMidYMin slice">
+      <!-- Garland shadows -->
+      <path d="M-20 12 Q150 56 300 22 Q450 56 600 22 Q750 56 900 22 Q1050 56 1220 12 L1220 0 L-20 0 Z" fill="#175431"></path>
+      <!-- Main lush green scalloped garland -->
+      <path d="M-20 6 Q150 48 300 14 Q450 48 600 14 Q750 48 900 14 Q1050 48 1220 6 L1220 -6 L-20 -6 Z" fill="#2E9E5B"></path>
+      <!-- Highlight ridges -->
+      <path d="M10 10 Q150 38 290 12 M310 12 Q450 38 590 12 M610 12 Q750 38 890 12 M910 12 Q1050 38 1190 10" fill="none" stroke="#4DC47B" stroke-width="5" stroke-linecap="round" opacity="0.55"></path>
+      <!-- Hanging lights (alternating glow) -->
+      <g class="garland-lights">
+        <circle class="g-light gl-a" cx="95" cy="30" r="6" fill="#FFC94D"></circle>
+        <circle class="g-light gl-b" cx="215" cy="32" r="6" fill="#FFFFFF"></circle>
+        <circle class="g-light gl-c" cx="385" cy="30" r="6" fill="#FFC94D"></circle>
+        <circle class="g-light gl-a" cx="515" cy="32" r="6" fill="#FFFFFF"></circle>
+        <circle class="g-light gl-b" cx="685" cy="30" r="6" fill="#FFC94D"></circle>
+        <circle class="g-light gl-c" cx="815" cy="32" r="6" fill="#FFFFFF"></circle>
+        <circle class="g-light gl-a" cx="985" cy="30" r="6" fill="#FFC94D"></circle>
+        <circle class="g-light gl-b" cx="1105" cy="32" r="6" fill="#FFFFFF"></circle>
+      </g>
+      <!-- Swaying red & gold baubles -->
+      <g class="bauble b-1">
+        <line x1="150" y1="30" x2="150" y2="54" stroke="#FFC94D" stroke-width="2"></line>
+        <rect x="145" y="51" width="10" height="5" rx="2" fill="#FFC94D"></rect>
+        <circle cx="150" cy="69" r="14" fill="#D62839"></circle>
+        <circle cx="145" cy="64" r="4" fill="#FFFFFF" opacity="0.5"></circle>
+      </g>
+      <g class="bauble b-2">
+        <line x1="450" y1="30" x2="450" y2="52" stroke="#FFC94D" stroke-width="2"></line>
+        <rect x="445" y="49" width="10" height="5" rx="2" fill="#FFFFFF"></rect>
+        <circle cx="450" cy="66" r="13" fill="#FFC94D"></circle>
+        <circle cx="445" cy="61" r="4" fill="#FFFFFF" opacity="0.65"></circle>
+      </g>
+      <g class="bauble b-3">
+        <line x1="750" y1="30" x2="750" y2="52" stroke="#FFC94D" stroke-width="2"></line>
+        <rect x="745" y="49" width="10" height="5" rx="2" fill="#FFC94D"></rect>
+        <circle cx="750" cy="66" r="13" fill="#D62839"></circle>
+        <circle cx="745" cy="61" r="4" fill="#FFFFFF" opacity="0.5"></circle>
+      </g>
+      <g class="bauble b-4">
+        <line x1="1050" y1="30" x2="1050" y2="54" stroke="#FFC94D" stroke-width="2"></line>
+        <rect x="1045" y="51" width="10" height="5" rx="2" fill="#FFFFFF"></rect>
+        <circle cx="1050" cy="69" r="14" fill="#FFC94D"></circle>
+        <circle cx="1045" cy="64" r="4" fill="#FFFFFF" opacity="0.65"></circle>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Corner / Side Candy Canes (matched symmetrical clipped peppermint stripes!) -->
+  <svg class="candy-cane cane-left" viewBox="0 0 80 180" aria-hidden="true">
+    <defs>
+      <clipPath id="caneClipL">
+        <path d="M52 170 L52 46 A20 20 0 0 0 12 46" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"></path>
+      </clipPath>
+    </defs>
+    <path d="M52 170 L52 46 A20 20 0 0 0 12 46" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"></path>
+    <g clip-path="url(#caneClipL)">
+      <path d="M-8 16 L88 46 M-8 46 L88 76 M-8 76 L88 106 M-8 106 L88 136 M-8 136 L88 166 M-8 166 L88 196" stroke="#D62839" stroke-width="11"></path>
+    </g>
+  </svg>
+  <svg class="candy-cane cane-right" viewBox="0 0 80 180" aria-hidden="true">
+    <defs>
+      <clipPath id="caneClipR">
+        <path d="M28 170 L28 46 A20 20 0 0 1 68 46" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"></path>
+      </clipPath>
+    </defs>
+    <path d="M28 170 L28 46 A20 20 0 0 1 68 46" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"></path>
+    <g clip-path="url(#caneClipR)">
+      <path d="M-8 46 L88 16 M-8 76 L88 46 M-8 106 L88 76 M-8 136 L88 106 M-8 166 L88 136 M-8 196 L88 166" stroke="#D62839" stroke-width="11"></path>
+    </g>
+  </svg>
+
+  <!-- Snowfall layers (smaller behind, bigger soft flakes in front) -->
+  <div class="snow-scene" id="snow-scene" aria-hidden="true">
+    <div class="snow-layer snow-far" id="snow-far"></div>
+    <div class="snow-layer snow-mid" id="snow-mid"></div>
+    <div class="snow-layer snow-near" id="snow-near"></div>
+  </div>
+
+  <!-- Snowy Hills, Decorated Trees, Cosy Cottage & Waving Santa at bottom edge -->
+  <div class="hills-wrap" id="hills-wrap" aria-hidden="true">
+    <svg class="hills-svg" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice">
+      <!-- Back snowy hill -->
+      <path d="M-20 122 Q240 42 560 112 Q890 36 1220 116 L1220 190 L-20 190 Z" fill="#DDECE6"></path>
+      <!-- Decorated trees on left -->
+      <g transform="translate(88, 62)">
+        <rect x="-5" y="42" width="10" height="14" rx="2" fill="#8A3E24"></rect>
+        <polygon points="0,0 -24,32 24,32" fill="#2E9E5B"></polygon>
+        <polygon points="0,18 -29,46 29,46" fill="#228249"></polygon>
+        <circle cx="-8" cy="24" r="3.5" fill="#D62839"></circle>
+        <circle cx="9" cy="36" r="3.5" fill="#FFC94D"></circle>
+        <circle cx="-11" cy="39" r="3" fill="#FFFFFF"></circle>
+        <circle cx="0" cy="-2" r="4.5" fill="#FFC94D"></circle>
+      </g>
+      <g transform="translate(152, 82) scale(0.75)">
+        <rect x="-5" y="42" width="10" height="14" rx="2" fill="#8A3E24"></rect>
+        <polygon points="0,0 -24,32 24,32" fill="#2E9E5B"></polygon>
+        <polygon points="0,18 -29,46 29,46" fill="#228249"></polygon>
+        <circle cx="6" cy="26" r="3.5" fill="#D62839"></circle>
+        <circle cx="-8" cy="38" r="3.5" fill="#FFC94D"></circle>
+      </g>
+      <!-- Decorated tree right of cottage -->
+      <g transform="translate(1110, 62)">
+        <rect x="-5" y="42" width="10" height="14" rx="2" fill="#8A3E24"></rect>
+        <polygon points="0,0 -24,32 24,32" fill="#2E9E5B"></polygon>
+        <polygon points="0,18 -29,46 29,46" fill="#228249"></polygon>
+        <circle cx="-8" cy="26" r="3.5" fill="#FFC94D"></circle>
+        <circle cx="10" cy="37" r="3.5" fill="#D62839"></circle>
+        <circle cx="0" cy="-2" r="4.5" fill="#FFC94D"></circle>
+      </g>
+      <!-- Cosy Cottage with glowing gold windows -->
+      <g transform="translate(968, 66)">
+        <rect x="44" y="-6" width="14" height="24" rx="2" fill="#B51F2E"></rect>
+        <rect x="42" y="-10" width="18" height="6" rx="3" fill="#FFFFFF"></rect>
+        <rect x="0" y="18" width="70" height="44" rx="5" fill="#F9F4E8"></rect>
+        <polygon points="-8,22 35,-12 78,22" fill="#D62839"></polygon>
+        <path d="M-10 22 Q35 -14 80 22" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"></path>
+        <!-- Door -->
+        <rect x="28" y="34" width="14" height="28" rx="4" fill="#2E9E5B"></rect>
+        <circle cx="38" cy="48" r="1.8" fill="#FFC94D"></circle>
+        <!-- Lit golden windows -->
+        <rect x="7" y="29" width="15" height="14" rx="3" fill="#FFC94D"></rect>
+        <rect x="48" y="29" width="15" height="14" rx="3" fill="#FFC94D"></rect>
+        <path d="M14.5 29 V43 M7 36 H22 M55.5 29 V43 M48 36 H63" stroke="#D62839" stroke-width="1.6"></path>
+      </g>
+      <!-- Friendly waving Santa on the hills -->
+      <g class="hill-santa" id="hill-santa" transform="translate(222, 82)">
+        <!-- Body -->
+        <ellipse cx="0" cy="30" rx="16" ry="18" fill="#D62839"></ellipse>
+        <rect x="-15" y="28" width="30" height="6" rx="3" fill="#0F2A20"></rect>
+        <rect x="-4" y="27" width="8" height="8" rx="2" fill="#FFC94D"></rect>
+        <!-- Waving arm -->
+        <g class="santa-wave-arm">
+          <path d="M11 20 Q24 10 26 2" fill="none" stroke="#D62839" stroke-width="9" stroke-linecap="round"></path>
+          <circle cx="26" cy="1" r="5" fill="#FFFFFF"></circle>
+        </g>
+        <!-- Left arm -->
+        <path d="M-11 22 Q-20 30 -18 36" fill="none" stroke="#D62839" stroke-width="8" stroke-linecap="round"></path>
+        <circle cx="-18" cy="37" r="4.5" fill="#FFFFFF"></circle>
+        <!-- Head, beard & hat -->
+        <circle cx="0" cy="6" r="12" fill="#FFE0C2"></circle>
+        <circle cx="-5" cy="8" r="2.6" fill="#EF5B68" opacity="0.5"></circle>
+        <circle cx="5" cy="8" r="2.6" fill="#EF5B68" opacity="0.5"></circle>
+        <path d="M-11 9 C-11 23 11 23 11 9 Z" fill="#FFFFFF"></path>
+        <circle cx="-4" cy="4" r="1.6" fill="#0F2A20"></circle>
+        <circle cx="4" cy="4" r="1.6" fill="#0F2A20"></circle>
+        <path d="M-12 -1 Q0 -20 13 -2 Z" fill="#D62839"></path>
+        <rect x="-13" y="-4" width="26" height="6" rx="3" fill="#FFFFFF"></rect>
+        <circle cx="15" cy="-4" r="4" fill="#FFFFFF"></circle>
+      </g>
+      <!-- Foreground soft white hill -->
+      <path d="M-20 144 Q320 92 640 138 Q960 88 1220 142 L1220 190 L-20 190 Z" fill="#FFFFFF"></path>
+    </svg>
+  </div>
+
+  <!-- 3D burst container (stars, baubles, mini candy canes) -->
+  <div class="confetti-stage" id="confetti-stage" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <span class="brand">Secret Santa</span>
+    <button
+      type="button"
+      class="mute-btn"
+      id="mute-btn"
+      aria-label="Mute music"
+      aria-pressed="false"
+    >
+      <svg class="icon-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H3v6h3l5 4V5z"></path>
+        <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+        <path d="M18.8 5.5a9.2 9.2 0 0 1 0 13"></path>
+      </svg>
+      <svg class="icon-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H3v6h3l5 4V5z"></path>
+        <path d="M16 9l5 6"></path>
+        <path d="M21 9l-5 6"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main class="shell" id="main-content">
+    <!-- Loading -->
+    <section class="view view-loading" id="view-loading" aria-live="polite" aria-busy="true">
+      <div class="pop-card loading-card">
+        <p class="eyebrow">Ho ho hold on!</p>
+        <h1 class="heading-xl heading-red">Finding your gift</h1>
+        <div class="loading-bar" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- Star of the Page: Large Glossy 3D Red Gift + Peeking Santa -->
+    <section class="view view-gift" id="view-gift" hidden>
+      <p class="gift-for" id="gift-for"></p>
+
+      <div
+        class="gift-viewport"
+        id="gift-viewport"
+        role="button"
+        tabindex="0"
+        aria-label="Tap to untie the ribbon"
+      >
+        <!-- Original friendly Santa peeking playfully from behind the gift -->
+        <div class="peeking-santa" id="peeking-santa" aria-hidden="true">
+          <svg viewBox="0 0 96 92" width="88" height="84">
+            <!-- Hat -->
+            <path d="M20 34 Q48 -2 78 30 Z" fill="#D62839"></path>
+            <rect x="16" y="29" width="64" height="12" rx="6" fill="#FFFFFF"></rect>
+            <circle cx="80" cy="30" r="8" fill="#FFFFFF"></circle>
+            <!-- Face -->
+            <circle cx="48" cy="54" r="24" fill="#FFE0C2"></circle>
+            <circle cx="33" cy="58" r="5" fill="#EF5B68" opacity="0.55"></circle>
+            <circle cx="63" cy="58" r="5" fill="#EF5B68" opacity="0.55"></circle>
+            <circle cx="39" cy="49" r="3" fill="#0F2A20"></circle>
+            <circle cx="57" cy="49" r="3" fill="#0F2A20"></circle>
+            <circle cx="40" cy="48" r="1" fill="#FFFFFF"></circle>
+            <circle cx="58" cy="48" r="1" fill="#FFFFFF"></circle>
+            <!-- Fluffy beard -->
+            <path d="M22 57 C20 84 76 84 74 57 C66 64 56 64 48 60 C40 64 30 64 22 57 Z" fill="#FFFFFF"></path>
+            <circle cx="48" cy="56" r="5" fill="#EF5B68"></circle>
+            <!-- Little hands resting on box rim -->
+            <circle cx="24" cy="82" r="8" fill="#FFFFFF"></circle>
+            <circle cx="72" cy="82" r="8" fill="#FFFFFF"></circle>
+          </svg>
+        </div>
+
+        <div class="gift-scene" id="gift-scene">
+          <!-- Two separate ground shadows (small dark contact + wide soft) -->
+          <div class="gift-shadows" id="gift-shadows" aria-hidden="true">
+            <span class="shadow-wide"></span>
+            <span class="shadow-contact"></span>
+          </div>
+
+          <div class="gift-hop" id="gift-hop">
+            <div class="gift-rig" id="gift-rig">
+              <!-- Box Base (glossy Christmas red + wide white-and-gold ribbon) -->
+              <div class="box-base" aria-hidden="true">
+                <div class="in-face in-floor"></div>
+                <div class="in-face in-back"></div>
+                <div class="in-face in-front"></div>
+                <div class="in-face in-left"></div>
+                <div class="in-face in-right"></div>
+
+                <!-- Warm golden light rising from inside on Tap 2 -->
+                <div class="inner-light-glow">
+                  <span class="light-beam beam-a"></span>
+                  <span class="light-beam beam-b"></span>
+                </div>
+
+                <div class="face face-bottom">
+                  <span class="rib rib-v rib-back"></span>
+                  <span class="rib rib-h rib-back"></span>
+                </div>
+                <div class="face face-back">
+                  <span class="rib rib-v rib-back"></span>
+                  <span class="rib rib-h rib-back"></span>
+                </div>
+                <div class="face face-right">
+                  <span class="rib rib-v rib-right"></span>
+                  <span class="rib rib-h rib-right"></span>
+                </div>
+                <div class="face face-left">
+                  <span class="rib rib-v rib-left"></span>
+                  <span class="rib rib-h rib-left"></span>
+                </div>
+                <div class="face face-front">
+                  <span class="rib rib-v rib-front"></span>
+                  <span class="rib rib-h rib-front"></span>
+                </div>
+              </div>
+
+              <!-- Separate Thick Glossy Lid + Wide White/Gold Ribbon + Puffy 3D Bow -->
+              <div class="box-lid" aria-hidden="true">
+                <div class="lface lid-under"></div>
+                <div class="lface lid-back"><span class="lrib lrib-v rib-back"></span></div>
+                <div class="lface lid-right"><span class="lrib lrib-v rib-right"></span></div>
+                <div class="lface lid-left"><span class="lrib lrib-v rib-left"></span></div>
+                <div class="lface lid-front"><span class="lrib lrib-v rib-front"></span></div>
+                <div class="lface lid-top">
+                  <span class="lrib-top lrib-top-v"></span>
+                  <span class="lrib-top lrib-top-h"></span>
+
+                  <!-- Big puffy layered 3D bow solidly anchored into knot cushion -->
+                  <div class="bow-3d">
+                    <span class="bow-tail tail-l"></span>
+                    <span class="bow-tail tail-r"></span>
+
+                    <div class="loop-arm loop-1">
+                      <svg viewBox="0 0 98 62" width="98" height="62">
+                        <path d="M2 52 C14 4, 88 2, 92 32 C95 56, 36 56, 2 52 Z" fill="#FFFFFF"></path>
+                        <path d="M12 46 C24 16, 74 14, 77 32 C79 44, 36 46, 12 46 Z" fill="#FFC94D" fill-opacity="0.72"></path>
+                      </svg>
+                    </div>
+                    <div class="loop-arm loop-2">
+                      <svg viewBox="0 0 98 62" width="98" height="62">
+                        <path d="M2 52 C14 4, 88 2, 92 32 C95 56, 36 56, 2 52 Z" fill="#F2F0EA"></path>
+                        <path d="M12 46 C24 16, 74 14, 77 32 C79 44, 36 46, 12 46 Z" fill="#E6AE2E" fill-opacity="0.72"></path>
+                      </svg>
+                    </div>
+                    <div class="loop-arm loop-3">
+                      <svg viewBox="0 0 84 54" width="84" height="54">
+                        <path d="M2 46 C12 4, 74 2, 78 28 C80 48, 30 48, 2 46 Z" fill="#FFC94D"></path>
+                        <path d="M12 40 C22 14, 62 12, 64 28 C66 38, 32 40, 12 40 Z" fill="#D99E1E" fill-opacity="0.55"></path>
+                      </svg>
+                    </div>
+                    <div class="loop-arm loop-4">
+                      <svg viewBox="0 0 84 54" width="84" height="54">
+                        <path d="M2 46 C12 4, 74 2, 78 28 C80 48, 30 48, 2 46 Z" fill="#FFD670"></path>
+                        <path d="M12 40 C22 14, 62 12, 64 28 C66 38, 32 40, 12 40 Z" fill="#D99E1E" fill-opacity="0.55"></path>
+                      </svg>
+                    </div>
+
+                    <!-- Plump solid 3D knot cushion -->
+                    <div class="knot-3d">
+                      <span class="kface kf-top"></span>
+                      <span class="kface kf-bottom"></span>
+                      <span class="kface kf-front"></span>
+                      <span class="kface kf-back"></span>
+                      <span class="kface kf-left"></span>
+                      <span class="kface kf-right"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Joyful Pop-Up Greeting Card rising from box on Tap 2 -->
+        <div class="rising-card-stage" aria-hidden="true">
+          <div class="rising-card" id="rising-card">
+            <div class="rc-face rc-back">
+              <span class="rc-star"></span>
+            </div>
+            <div class="rc-face rc-front">
+              <p class="rc-merry">Merry Christmas!</p>
+              <p class="rc-name" id="rc-name"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="tap-hint" id="tap-hint">Tap to untie</p>
+    </section>
+
+    <!-- Opened Page: Bright White Pop-Up Cards with Dark Green Text -->
+    <section class="view view-revealed" id="view-revealed" hidden>
+      <!-- Greeting & Wish Card -->
+      <article class="pop-card greeting-card reveal-item">
+        <p class="merry-banner">Merry Christmas</p>
+        <h1 class="person-name" id="greeting-title" tabindex="-1"></h1>
+        <p class="wish-text" id="wish-text"></p>
+      </article>
+
+      <!-- Red Envelope Clue Card with Gold Seal -->
+      <section class="pop-card reveal-item" aria-labelledby="clue-heading">
+        <h2 class="section-heading" id="clue-heading">Your clue</h2>
+
+        <div id="clue-ready-wrap" hidden>
+          <div class="envelope-stage">
+            <button
+              type="button"
+              class="red-envelope"
+              id="envelope-btn"
+              aria-expanded="false"
+              aria-label="Tap to open your red clue envelope"
+            >
+              <span class="env-back" aria-hidden="true"></span>
+              <span class="env-card" id="env-card">
+                <span class="clue-text" id="clue-text"></span>
+              </span>
+              <span class="env-pocket" aria-hidden="true"></span>
+              <span class="env-flap" id="env-flap" aria-hidden="true"></span>
+              <span class="env-seal" id="env-seal" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="38" height="38">
+                  <circle cx="20" cy="20" r="18" fill="#FFC94D"></circle>
+                  <circle cx="20" cy="20" r="13" fill="none" stroke="#D99E1E" stroke-width="1.6"></circle>
+                  <path d="M20 11 L22.5 17 L29 18 L24 22.5 L25.5 29 L20 25.5 L14.5 29 L16 22.5 L11 18 L17.5 17 Z" fill="#FFFFFF"></path>
+                </svg>
+              </span>
+              <span class="env-cta" id="env-cta">Tap to open envelope</span>
+            </button>
+          </div>
+          <!-- Accessible revealed clue copy shown smoothly after flap opens so long clues never clip -->
+          <div class="revealed-clue-sheet" id="revealed-clue-sheet" hidden>
+            <p class="clue-sheet-text" id="clue-sheet-text"></p>
+          </div>
+        </div>
+
+        <div class="pending-box" id="clue-pending" hidden>
+          <p class="card-muted">Your clue is still being wrapped, check back soon!</p>
+          <button type="button" class="btn btn-green" id="check-clue-btn">Check again</button>
+        </div>
+      </section>
+
+      <!-- Guess Card (bright white with red heading & raised red button) -->
+      <section class="pop-card reveal-item" id="guess-card" hidden aria-labelledby="guess-heading">
+        <h2 class="section-heading" id="guess-heading">Who is your Secret Santa?</h2>
+        <p class="card-muted helper">You can only answer once.</p>
+
+        <div class="search-wrap">
+          <label class="visually-hidden" for="guess-search">Search colleagues</label>
+          <input
+            type="search"
+            id="guess-search"
+            class="search-input"
+            placeholder="Search a name"
+            autocomplete="off"
+            spellcheck="false"
+            aria-controls="guess-listbox"
+          >
+          <button type="button" class="search-clear" id="search-clear-btn" aria-label="Clear search" hidden>Clear</button>
+        </div>
+
+        <div class="listbox-wrap">
+          <ul id="guess-listbox" class="listbox" role="listbox" aria-label="Colleagues"></ul>
+          <p class="empty-note" id="guess-empty" hidden>No matching names found.</p>
+        </div>
+
+        <p class="selected-readout" id="selected-readout" hidden>
+          Selected: <strong id="selected-name"></strong>
+        </p>
+
+        <p class="inline-error" id="guess-error" role="alert" hidden></p>
+        <button type="button" class="btn btn-red btn-block" id="lock-answer-btn">Lock my answer</button>
+      </section>
+
+      <!-- Locked Celebration Card (Gold Seal Stamp + Waving Santa!) -->
+      <section class="pop-card locked-card reveal-item" id="locked-card" hidden aria-live="polite">
+        <div class="locked-inner" id="locked-message" tabindex="-1">
+          <div class="locked-celebrate-row" aria-hidden="true">
+            <div class="gold-seal-3d" id="gold-seal-3d">
+              <span class="gs-disc gs-back"></span>
+              <span class="gs-disc gs-front">
+                <svg viewBox="0 0 64 64" width="66" height="66">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#D99E1E" stroke-width="2"></circle>
+                  <path d="M32 14 L37 26 L50 27 L40 36 L43 49 L32 42 L21 49 L24 36 L14 27 L27 26 Z" fill="#FFFFFF"></path>
+                </svg>
+              </span>
+            </div>
+            <!-- Mini waving Santa celebrating next to the seal -->
+            <svg class="mini-wave-santa" id="mini-wave-santa" viewBox="0 0 80 86" width="66" height="72">
+              <ellipse cx="40" cy="62" rx="20" ry="20" fill="#D62839"></ellipse>
+              <rect x="21" y="59" width="38" height="7" rx="3" fill="#0F2A20"></rect>
+              <rect x="35" y="58" width="10" height="9" rx="2" fill="#FFC94D"></rect>
+              <g class="mini-wave-arm">
+                <path d="M56 50 Q70 36 72 24" fill="none" stroke="#D62839" stroke-width="10" stroke-linecap="round"></path>
+                <circle cx="72" cy="23" r="6" fill="#FFFFFF"></circle>
+              </g>
+              <circle cx="40" cy="34" r="16" fill="#FFE0C2"></circle>
+              <path d="M24 38 C24 55 56 55 56 38 Z" fill="#FFFFFF"></path>
+              <circle cx="34" cy="31" r="2.2" fill="#0F2A20"></circle>
+              <circle cx="46" cy="31" r="2.2" fill="#0F2A20"></circle>
+              <circle cx="40" cy="36" r="3.5" fill="#EF5B68"></circle>
+              <path d="M23 24 Q40 2 57 24 Z" fill="#D62839"></path>
+              <rect x="21" y="20" width="38" height="8" rx="4" fill="#FFFFFF"></rect>
+              <circle cx="59" cy="22" r="5" fill="#FFFFFF"></circle>
+            </svg>
+          </div>
+
+          <h2 class="section-heading">Your answer is locked!</h2>
+          <p class="locked-name" id="locked-name"></p>
+          <p class="card-muted">The truth will be revealed soon!</p>
+        </div>
+      </section>
+
+      <!-- Hidden Snow Globe Easter Egg at bottom (no text instructions) -->
+      <div class="globe-easter-wrap">
+        <button
+          type="button"
+          class="mini-globe-btn"
+          id="mini-globe-btn"
+          aria-label="A small snow globe"
+        >
+          <span class="mini-globe" aria-hidden="true">
+            <span class="mini-globe-dome">
+              <span class="mini-tree"></span>
+              <span class="mini-snow-base"></span>
+              <span class="mini-glint"></span>
+            </span>
+            <span class="mini-globe-pedestal"></span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Error / Invalid link / Missing URL -->
+    <section class="view view-message" id="view-message" hidden aria-live="polite">
+      <div class="pop-card message-card">
+        <h1 class="heading-xl heading-red" id="message-title"></h1>
+        <p class="card-muted message-body" id="message-body"></p>
+        <div class="message-actions">
+          <button type="button" class="btn btn-red btn-block" id="retry-btn" hidden>Try again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Simple confirmation modal (Title Case display, raw value sent) -->
+  <div class="modal-backdrop" id="confirm-modal" hidden>
+    <div
+      class="modal-card pop-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirm-title"
+      aria-describedby="confirm-note"
+    >
+      <h2 class="section-heading" id="confirm-title">Lock in <strong id="confirm-name"></strong>?</h2>
+      <p class="card-muted modal-note" id="confirm-note">You can't change this later.</p>
+      <p class="inline-error modal-error" id="save-error" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-green" id="confirm-cancel-btn">Go back</button>
+        <button type="button" class="btn btn-red" id="confirm-lock-btn">Lock it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enlarged 3D Snow Globe Easter Egg Overlay -->
+  <div class="modal-backdrop globe-modal-backdrop" id="globe-modal" hidden>
+    <div
+      class="globe-modal-card pop-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="globe-wish-heading"
+    >
+      <div class="big-globe-stage" id="big-globe-stage">
+        <div class="big-globe" id="big-globe">
+          <div class="big-globe-dome">
+            <canvas id="globe-snow-canvas" class="globe-snow-canvas" width="210" height="210"></canvas>
+            <div class="big-tree" aria-hidden="true">
+              <span class="bt-tier bt-1"></span>
+              <span class="bt-tier bt-2"></span>
+              <span class="bt-tier bt-3"></span>
+              <span class="bt-ornament o1"></span>
+              <span class="bt-ornament o2"></span>
+              <span class="bt-ornament o3"></span>
+              <span class="bt-trunk"></span>
+              <span class="bt-star"></span>
+            </div>
+            <div class="big-snow-bank" aria-hidden="true"></div>
+            <div class="big-glass-arc" aria-hidden="true"></div>
+          </div>
+          <div class="big-globe-base" aria-hidden="true">
+            <span class="big-base-cap"></span>
+            <span class="big-base-body"></span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="visually-hidden" id="globe-wish-heading">Extra Christmas wish</h2>
+      <p class="globe-wish-text" id="globe-wish-text" aria-live="polite"></p>
+      <button type="button" class="btn btn-red btn-block" id="globe-close-btn">Close</button>
+    </div>
+  </div>
+
+  <script src="config.js?v=5"></script>
+  <script src="audio.js?v=5"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>

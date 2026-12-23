@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f3f5f2">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2317402f'/%3E%3Cpath d='M42 0v64M0 22h64' stroke='%23dfe5dd' stroke-width='5'/%3E%3Ccircle cx='42' cy='22' r='9' fill='%23a42a36'/%3E%3C/svg%3E">
+  <title>Secret Santa QR Gift Tags</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .tags-main { max-width: 860px; margin: 0 auto; padding: 40px 24px 64px; }
+    .tags-panel { max-width: 600px; margin: 0 auto 48px; }
+    .tags-panel .title { margin-top: 28px; }
+    .field-group { margin-top: 24px; }
+    .field-label { display: block; margin-bottom: 8px; font-size: 16px; font-weight: 600; }
+    .field-input, .field-textarea {
+      width: 100%; padding: 13px 14px; border: 1px solid var(--field);
+      border-radius: 6px; background: var(--surface); font-size: 16px;
+    }
+    .field-textarea { min-height: 160px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; resize: vertical; }
+    .field-hint { margin-top: 6px; font-size: 14px; color: var(--soft); overflow-wrap: anywhere; }
+    .panel-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+    .btn-ghost { min-height: 44px; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; background: none; font-size: 15px; font-weight: 500; }
+    .status-box, .warning-box, .error-box { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 16px; }
+    .status-box { font-weight: 600; }
+    .warning-box, .error-box { color: var(--berry); }
+    .warning-box ul { margin: 6px 0 0; padding-left: 20px; }
+    @media (max-width: 460px) { .panel-actions { grid-template-columns: 1fr; } }
+
+    .sheets-output { display: flex; flex-direction: column; align-items: center; gap: 32px; }
+    .sheet-wrapper { width: 100%; max-width: 210mm; }
+    .sheet-caption { margin-bottom: 8px; font-size: 14px; color: var(--soft); }
+    .a4-sheet { padding: 10mm; background: #fff; border: 1px solid var(--line); }
+    .tags-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+    .gift-tag {
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      height: 65mm; padding: 3.5mm 3mm; border: 1px dashed #9aa39d; background: #fff; color: #111;
+      text-align: center; overflow: hidden; break-inside: avoid;
+    }
+    .tag-kicker { font-size: 8pt; line-height: 1; color: #4c5852; }
+    .tag-name {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+      max-width: 100%; font-size: 12.5pt; font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; overflow-wrap: anywhere;
+    }
+    .tag-name.is-long { font-size: 10pt; }
+    /* The 4-module quiet zone sits inside this box, so the dark code stays over 3 cm */
+    .tag-qr-svg { display: block; width: 40mm; height: 40mm; }
+    .tag-cta { font-size: 9pt; font-weight: 600; line-height: 1; color: #17402f; }
+
+    @media (max-width: 760px) {
+      .a4-sheet { padding: 12px; }
+      .tags-grid { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 10px; }
+      .gift-tag { height: auto; gap: 8px; padding: 12px 6px; }
+      .tag-qr-svg { width: 122px; height: 122px; }
+    }
+    @page { size: A4 portrait; margin: 10mm; }
+    @media print {
+      html, body { background: #fff !important; min-height: 0 !important; }
+      .no-print, .sheet-caption { display: none !important; }
+      .tags-main { max-width: none; margin: 0; padding: 0; }
+      .sheets-output { display: block; }
+      .sheet-wrapper { max-width: none; break-after: page; }
+      .sheet-wrapper:last-child { break-after: auto; }
+      .a4-sheet { width: 190mm; padding: 0; border: 0; }
+      .tags-grid { grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+      .gift-tag { height: 65mm; padding: 3.5mm 3mm; gap: 0; }
+      .tag-qr-svg { width: 40mm; height: 40mm; }
+    }
+  </style>
+</head>
+<body>
+  <main class="tags-main">
+    <section class="tags-panel no-print" aria-labelledby="tags-heading">
+      <p class="brand">Secret Santa organiser</p>
+      <h1 class="title" id="tags-heading">QR gift tags</h1>
+      <p class="lede">Paste the Name and Token columns to print cut-out tags on A4. Nothing you paste is saved or uploaded.</p>
+
+      <div class="field-group">
+        <label class="field-label" for="site-url-input">Your Secret Santa website URL</label>
+        <input
+          type="url"
+          id="site-url-input"
+          class="field-input"
+          placeholder="https://yourname.github.io/secret-santa/"
+          spellcheck="false"
+          autocomplete="off"
+        >
+        <p class="field-hint">This is your GitHub Pages link (example: <code>https://yourname.github.io/secret-santa/</code>).</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="rows-input">Paste Name and Token columns from Google Sheets</label>
+        <textarea
+          id="rows-input"
+          class="field-textarea"
+          placeholder="Maya&#9;a1b2c3d4e5f6g7h8i9j0&#10;Liam&#9;z9y8x7w6v5u4t3s2r1q0"
+          spellcheck="false"
+        ></textarea>
+        <p class="field-hint">Select columns <strong>A</strong> (Name) and <strong>B</strong> (Token) in the People tab, copy, and paste here. A header row is skipped automatically.</p>
+      </div>
+
+      <div class="panel-actions">
+        <button type="button" class="btn btn-primary" id="generate-btn">Generate QR tags</button>
+        <button type="button" class="btn btn-secondary" id="print-btn" disabled>Print / Save A4 PDF</button>
+        <button type="button" class="btn btn-ghost" id="sample-btn">Load fake sample</button>
+        <button type="button" class="btn btn-ghost" id="clear-btn">Clear</button>
+      </div>
+
+      <div class="error-box" id="error-box" role="alert" hidden></div>
+      <div class="status-box" id="status-box" aria-live="polite" hidden></div>
+      <div class="warning-box" id="warning-box" role="status" hidden>
+        <strong id="warning-title">Please check these rows:</strong>
+        <ul id="warning-list"></ul>
+      </div>
+    </section>
+
+    <section class="sheets-output" id="sheets-output" aria-label="Generated QR gift tags"></section>
+  </main>
+
+  <script src="lib/qrcode.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var TAGS_PER_PAGE = 12;
+      var QUIET_ZONE_MODULES = 4;
+      var SVG_NS = 'http://www.w3.org/2000/svg';
+
+      var siteUrlInput = document.getElementById('site-url-input');
+      var rowsInput = document.getElementById('rows-input');
+      var generateBtn = document.getElementById('generate-btn');
+      var printBtn = document.getElementById('print-btn');
+      var sampleBtn = document.getElementById('sample-btn');
+      var clearBtn = document.getElementById('clear-btn');
+      var errorBox = document.getElementById('error-box');
+      var statusBox = document.getElementById('status-box');
+      var warningBox = document.getElementById('warning-box');
+      var warningList = document.getElementById('warning-list');
+      var sheetsOutput = document.getElementById('sheets-output');
+
+      // Use UTF-8 encoding inside the local qrcode-generator library.
+      if (typeof qrcode === 'function' && qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']) {
+        qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+      }
+
+      // Pre-fill the site URL when opened on a web server (leave blank on file://).
+      if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
+        var detectedBase = new URL('./', window.location.href);
+        detectedBase.search = '';
+        detectedBase.hash = '';
+        siteUrlInput.value = detectedBase.toString();
+      }
+
+      generateBtn.addEventListener('click', generateTags);
+      printBtn.addEventListener('click', function () {
+        window.print();
+      });
+
+      sampleBtn.addEventListener('click', function () {
+        if (!siteUrlInput.value.trim()) {
+          siteUrlInput.value = 'https://example.github.io/secret-santa/';
+        }
+        rowsInput.value = [
+          'Name\tToken',
+          'Maya Lin\tdemo9182736455a1b2c3',
+          'Liam Brooks\tdemo2837465192d4e5f6',
+          'Priya Nair\tdemo5647382910g7h8i9',
+          'Jordan Lee\tdemo1029384756j1k2l3',
+          'Samira Patel\tdemo6574839201m4n5o6',
+          'Ben Carter\tdemo3948571620p7q8r9'
+        ].join('\n');
+        generateTags();
+      });
+
+      clearBtn.addEventListener('click', function () {
+        rowsInput.value = '';
+        clearChildren(sheetsOutput);
+        clearChildren(warningList);
+        errorBox.hidden = true;
+        statusBox.hidden = true;
+        warningBox.hidden = true;
+        printBtn.disabled = true;
+        rowsInput.focus();
+      });
+
+      function normalizeBaseUrl(rawUrl) {
+        var trimmed = rawUrl.trim();
+        if (!trimmed) {
+          return { error: 'Please enter your Secret Santa website URL first.' };
+        }
+        var parsed;
+        try {
+          parsed = new URL(trimmed);
+        } catch (err) {
+          return { error: 'That does not look like a full website URL. Make sure it starts with https://.' };
+        }
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+          return { error: 'Please use a URL starting with https:// (or http:// for local testing).' };
+        }
+
+        parsed.search = '';
+        parsed.hash = '';
+        var fixedNote = '';
+
+        // Prevent a common beginner mistake of pasting the tags.html URL.
+        if (/\/tags\.html$/i.test(parsed.pathname)) {
+          parsed.pathname = parsed.pathname.replace(/tags\.html$/i, '');
+          fixedNote = 'Adjusted URL from tags.html to the main gift page automatically.';
+        } else if (!/\/index\.html$/i.test(parsed.pathname) && !parsed.pathname.endsWith('/')) {
+          parsed.pathname = parsed.pathname + '/';
+        }
+
+        return { url: parsed.toString(), note: fixedNote };
+      }
+
+      function parseRows(rawText) {
+        var lines = rawText.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+        var entries = [];
+        var warnings = [];
+        var seenNames = {};
+        var seenTokens = {};
+        var skippedHeader = false;
+
+        for (var i = 0; i < lines.length; i++) {
+          var lineNum = i + 1;
+          var line = lines[i];
+          if (!line.trim()) {
+            continue;
+          }
+
+          var parts = line.split('\t');
+          var name = String(parts[0] || '').trim();
+          var token = parts.length > 1 ? String(parts[1] || '').trim() : '';
+
+          // Auto-skip a copied header row.
+          if (
+            !skippedHeader &&
+            entries.length === 0 &&
+            name.toLowerCase() === 'name' &&
+            token.toLowerCase() === 'token'
+          ) {
+            skippedHeader = true;
+            continue;
+          }
+
+          if (parts.length < 2) {
+            warnings.push('Row ' + lineNum + ' ("' + name + '") is missing a token — copy both Name and Token columns together from Google Sheets.');
+            continue;
+          }
+
+          if (!name && !token) {
+            continue;
+          }
+          if (!name) {
+            warnings.push('Row ' + lineNum + ' is missing a name (skipped).');
+            continue;
+          }
+          if (!token) {
+            warnings.push('Row ' + lineNum + ' ("' + name + '") is missing a token (skipped).');
+            continue;
+          }
+
+          if (token.length < 12) {
+            warnings.push('Row ' + lineNum + ' ("' + name + '") has a short token (' + token.length + ' chars). Double-check that the whole token was copied.');
+          }
+          if (seenNames[name.toLowerCase()]) {
+            warnings.push('Duplicate name: "' + name + '" appears more than once (check row ' + lineNum + ').');
+          } else {
+            seenNames[name.toLowerCase()] = true;
+          }
+          if (seenTokens[token]) {
+            warnings.push('Duplicate token found on row ' + lineNum + ' ("' + name + '"). Each person needs a unique token.');
+          } else {
+            seenTokens[token] = true;
+          }
+
+          entries.push({ name: name, token: token });
+        }
+
+        return { entries: entries, warnings: warnings, skippedHeader: skippedHeader };
+      }
+
+      function buildGiftUrl(baseUrl, token) {
+        var u = new URL(baseUrl);
+        u.searchParams.set('id', token);
+        return u.toString();
+      }
+
+      function createQrSvgElement(text, labelText) {
+        // Error correction level M balances compactness (larger modules) and reliability on printed paper.
+        var qr = qrcode(0, 'M');
+        qr.addData(text);
+        qr.make();
+
+        var moduleCount = qr.getModuleCount();
+        var totalSize = moduleCount + QUIET_ZONE_MODULES * 2;
+
+        var svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('class', 'tag-qr-svg');
+        svg.setAttribute('viewBox', '0 0 ' + totalSize + ' ' + totalSize);
+        svg.setAttribute('shape-rendering', 'crispEdges');
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', 'QR code for ' + labelText);
+
+        var bg = document.createElementNS(SVG_NS, 'rect');
+        bg.setAttribute('x', '0');
+        bg.setAttribute('y', '0');
+        bg.setAttribute('width', String(totalSize));
+        bg.setAttribute('height', String(totalSize));
+        bg.setAttribute('fill', '#ffffff');
+        svg.appendChild(bg);
+
+        // Combine dark modules into a single SVG path for razor-sharp, fast printing.
+        var dParts = [];
+        for (var r = 0; r < moduleCount; r++) {
+          for (var c = 0; c < moduleCount; c++) {
+            if (qr.isDark(r, c)) {
+              var x = c + QUIET_ZONE_MODULES;
+              var y = r + QUIET_ZONE_MODULES;
+              dParts.push('M' + x + ',' + y + 'h1v1h-1z');
+            }
+          }
+        }
+
+        var path = document.createElementNS(SVG_NS, 'path');
+        path.setAttribute('d', dParts.join(''));
+        path.setAttribute('fill', '#000000');
+        svg.appendChild(path);
+
+        return svg;
+      }
+
+      function generateTags() {
+        errorBox.hidden = true;
+        statusBox.hidden = true;
+        warningBox.hidden = true;
+        clearChildren(warningList);
+        clearChildren(sheetsOutput);
+        printBtn.disabled = true;
+
+        if (typeof qrcode !== 'function') {
+          showError('Could not load the local QR code library (lib/qrcode.js). Make sure the lib folder was uploaded too.');
+          return;
+        }
+
+        var urlResult = normalizeBaseUrl(siteUrlInput.value);
+        if (urlResult.error) {
+          showError(urlResult.error);
+          return;
+        }
+
+        var parsed = parseRows(rowsInput.value);
+        var warnings = parsed.warnings.slice();
+        if (urlResult.note) {
+          warnings.unshift(urlResult.note);
+        }
+
+        if (warnings.length > 0) {
+          warnings.forEach(function (msg) {
+            var li = document.createElement('li');
+            li.textContent = msg;
+            warningList.appendChild(li);
+          });
+          warningBox.hidden = false;
+        }
+
+        if (parsed.entries.length === 0) {
+          showError('No valid Name + Token rows found yet. Paste columns A and B from the People tab.');
+          return;
+        }
+
+        var totalPages = Math.ceil(parsed.entries.length / TAGS_PER_PAGE);
+        var fragment = document.createDocumentFragment();
+
+        for (var p = 0; p < totalPages; p++) {
+          var pageEntries = parsed.entries.slice(p * TAGS_PER_PAGE, (p + 1) * TAGS_PER_PAGE);
+          var wrapper = document.createElement('div');
+          wrapper.className = 'sheet-wrapper';
+
+          var caption = document.createElement('p');
+          caption.className = 'sheet-caption';
+          caption.textContent = 'A4 Page ' + (p + 1) + ' of ' + totalPages + ' (' + pageEntries.length + ' tags)';
+          wrapper.appendChild(caption);
+
+          var sheet = document.createElement('div');
+          sheet.className = 'a4-sheet';
+
+          var grid = document.createElement('div');
+          grid.className = 'tags-grid';
+
+          for (var t = 0; t < pageEntries.length; t++) {
+            var entry = pageEntries[t];
+            var giftUrl = buildGiftUrl(urlResult.url, entry.token);
+
+            var tag = document.createElement('article');
+            tag.className = 'gift-tag';
+            tag.setAttribute('data-qr-url', giftUrl);
+
+            var kicker = document.createElement('p');
+            kicker.className = 'tag-kicker';
+            kicker.textContent = 'Secret Santa';
+
+            var nameEl = document.createElement('h2');
+            nameEl.className = entry.name.length > 36 ? 'tag-name is-long' : 'tag-name';
+            nameEl.textContent = entry.name;
+
+            var qrWrap = document.createElement('div');
+            qrWrap.className = 'tag-qr-wrap';
+            qrWrap.appendChild(createQrSvgElement(giftUrl, entry.name));
+
+            var cta = document.createElement('p');
+            cta.className = 'tag-cta';
+            cta.textContent = 'Scan me';
+
+            tag.appendChild(kicker);
+            tag.appendChild(nameEl);
+            tag.appendChild(qrWrap);
+            tag.appendChild(cta);
+            grid.appendChild(tag);
+          }
+
+          sheet.appendChild(grid);
+          wrapper.appendChild(sheet);
+          fragment.appendChild(wrapper);
+        }
+
+        sheetsOutput.appendChild(fragment);
+
+        var tagWord = parsed.entries.length === 1 ? 'tag' : 'tags';
+        var pageWord = totalPages === 1 ? 'A4 page' : 'A4 pages';
+        statusBox.textContent = parsed.entries.length + ' ' + tagWord + ' ready (' + totalPages + ' ' + pageWord + ').';
+        statusBox.hidden = false;
+        printBtn.disabled = false;
+      }
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.hidden = false;
+      }
+
+      function clearChildren(el) {
+        while (el.firstChild) {
+          el.removeChild(el.firstChild);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
